@@ -2,66 +2,91 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Channel Performance Dashboard</title>
 <meta name="description" content="Channel Performance Dashboard — advanced channel analytics: funnel, CAC/LTV/payback, cohorts, budget simulator, anomalies and channel drilldown. All data is fictional demo data.">
-<meta name="theme-color" content="#0a1f44">
+<meta name="theme-color" content="#050e1f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#f1f6ff; --muted:#b9c9df; --muted-2:#a7bcd8;
-  --glass:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.045) 46%,rgba(56,189,248,.065));
-  --glass-strong:linear-gradient(150deg,rgba(23,43,82,.78),rgba(8,17,38,.72));
-  --stroke:rgba(191,219,254,.20); --stroke-soft:rgba(191,219,254,.12);
-  --shadow:0 22px 48px rgba(2,8,23,.42),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.04);
-  --blur:blur(20px) saturate(150%);
+  --glass:linear-gradient(145deg,rgba(148,184,230,.055),rgba(10,24,52,.34) 46%,rgba(30,90,150,.045));
+  --glass-strong:linear-gradient(150deg,rgba(13,28,58,.86),rgba(4,11,26,.84));
+  --stroke:rgba(148,184,230,.15); --stroke-soft:rgba(148,184,230,.09);
+  --shadow:0 20px 44px rgba(1,5,16,.52),inset 0 1px 0 rgba(203,225,255,.09),inset 0 -1px 0 rgba(255,255,255,.02);
+  --blur:blur(18px) saturate(112%);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:
-  radial-gradient(820px 520px at 88% -8%,rgba(56,189,248,.30),transparent 62%),
-  radial-gradient(760px 560px at -12% 34%,rgba(37,99,235,.26),transparent 64%),
-  radial-gradient(680px 520px at 62% 112%,rgba(45,212,191,.16),transparent 62%),
-  linear-gradient(155deg,#081426 0%,#0a1f44 48%,#07111f 100%);
+  radial-gradient(820px 520px at 88% -8%,rgba(36,110,180,.15),transparent 62%),
+  radial-gradient(760px 560px at -12% 34%,rgba(24,62,150,.14),transparent 64%),
+  radial-gradient(680px 520px at 62% 112%,rgba(20,110,105,.08),transparent 62%),
+  linear-gradient(155deg,#040b19 0%,#07162f 48%,#030a16 100%);
   background-attachment:fixed;min-height:100vh}
 body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(2px)}
-body::before{width:460px;height:460px;right:-150px;top:16%;background:radial-gradient(circle at 35% 35%,rgba(125,211,252,.28),rgba(56,189,248,.05) 62%,transparent 72%)}
-body::after{width:520px;height:520px;left:24%;bottom:-300px;background:radial-gradient(circle at 40% 40%,rgba(99,102,241,.22),rgba(37,99,235,.04) 64%,transparent 74%)}
-::selection{background:rgba(56,189,248,.42);color:#fff}
-a{color:#8fd8ff}
+body::before{width:460px;height:460px;right:-150px;top:16%;background:radial-gradient(circle at 35% 35%,rgba(70,130,195,.13),rgba(36,110,180,.025) 62%,transparent 72%)}
+body::after{width:520px;height:520px;left:24%;bottom:-300px;background:radial-gradient(circle at 40% 40%,rgba(58,70,150,.11),rgba(24,62,150,.02) 64%,transparent 74%)}
+::selection{background:rgba(36,110,180,.38);color:#fff}
+a{color:#7cc4ee}
 .app{display:flex;min-height:100vh;position:relative;z-index:1}
 .sidebar{width:248px;flex:0 0 248px;padding:22px 16px;background:var(--glass-strong);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border-right:1px solid var(--stroke);box-shadow:18px 0 44px rgba(2,8,23,.30),inset -1px 0 0 rgba(255,255,255,.07);
-  position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
+  border-right:1px solid var(--stroke);box-shadow:18px 0 44px rgba(1,5,16,.38),inset -1px 0 0 rgba(203,225,255,.05);
+  position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:22px;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(110,165,220,.28) transparent;
+  transition:width .24s ease,flex-basis .24s ease,padding .24s ease,transform .24s ease}
+.sidebar::-webkit-scrollbar{width:5px}.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(110,165,220,.22);border-radius:99px}
+.sidebar:hover::-webkit-scrollbar-thumb{background:rgba(110,165,220,.38)}
+.sidebar.collapsed{width:78px;flex-basis:78px;padding-left:12px;padding-right:12px}
+.sidebar.collapsed .brand{flex-direction:column;gap:10px}
+.sidebar.collapsed .brand-text,.sidebar.collapsed .nav-label,.sidebar.collapsed .foot{display:none}
+.sidebar.collapsed .nav a{justify-content:center;padding-left:0;padding-right:0}
+.sidebar.collapsed .nav a:hover{transform:none}
+.collapse-btn{margin-left:auto;width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;cursor:pointer;
+  background:rgba(10,24,52,.42);border:1px solid var(--stroke-soft);color:var(--muted);transition:.18s}
+.collapse-btn:hover{color:#fff;border-color:rgba(110,165,220,.34);background:rgba(36,110,180,.14)}
+.collapse-btn svg{width:16px;height:16px;transition:transform .24s ease}
+.sidebar.collapsed .collapse-btn{margin-left:0}
+.sidebar.collapsed .collapse-btn svg{transform:rotate(180deg)}
+.scrim{position:fixed;inset:0;background:rgba(2,6,16,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s;z-index:29}
+.scrim.show{opacity:1;pointer-events:auto}
 .brand{display:flex;gap:12px;align-items:center}
-.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,rgba(125,211,252,.42),rgba(13,42,92,.82));
-  border:1px solid rgba(191,219,254,.42);box-shadow:0 12px 26px rgba(14,116,233,.34),inset 0 1px 0 rgba(255,255,255,.38);
-  display:grid;place-items:center;font-weight:800;color:#fff}
+.mark{width:42px;height:42px;flex:0 0 42px;color:#a9d3f2;border-radius:13px;background:linear-gradient(145deg,rgba(70,130,195,.30),rgba(8,26,60,.88));
+  border:1px solid rgba(148,184,230,.30);box-shadow:0 10px 22px rgba(4,18,44,.42),inset 0 1px 0 rgba(203,225,255,.20);
+  display:grid;place-items:center}
+.mark svg{width:22px;height:22px}
 .brand b{font-size:15.5px;line-height:1.25}.brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .nav{display:flex;flex-direction:column;gap:5px}
-.nav a{color:var(--muted);text-decoration:none;padding:11px 12px;border-radius:13px;font-weight:550;border:1px solid transparent;transition:.18s}
-.nav a:hover{background:rgba(255,255,255,.075);border-color:var(--stroke-soft);color:#fff;transform:translateX(2px)}
-.nav a.active{background:linear-gradient(100deg,rgba(56,189,248,.26),rgba(37,99,235,.16) 58%,rgba(255,255,255,.06));
-  color:#fff;border-color:rgba(125,211,252,.38);box-shadow:0 12px 26px rgba(2,8,23,.28),inset 0 1px 0 rgba(255,255,255,.22)}
-.foot{margin-top:auto;font-size:12.5px;color:var(--muted);background:rgba(255,255,255,.055);border:1px dashed rgba(191,219,254,.30);
+.nav a{display:flex;align-items:center;gap:11px;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:13px;
+  font-weight:550;font-size:14.5px;line-height:1.3;border:1px solid transparent;transition:.18s;white-space:nowrap}
+.nav-ico{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;color:#84aacd;transition:color .18s,transform .18s}
+.nav-ico svg{width:20px;height:20px}
+.nav a:hover .nav-ico{color:#c4e2f7;transform:scale(1.06)}
+.nav a.active .nav-ico{color:#bfe0f8}
+.nav a:hover{background:rgba(148,184,230,.055);border-color:var(--stroke-soft);color:#fff;transform:translateX(2px)}
+.nav a.active{background:linear-gradient(100deg,rgba(36,110,180,.18),rgba(24,62,150,.12) 58%,rgba(148,184,230,.035));
+  color:#fff;border-color:rgba(110,165,220,.28);box-shadow:0 10px 22px rgba(1,5,16,.34),inset 0 1px 0 rgba(203,225,255,.13)}
+.foot{margin-top:auto;font-size:12.5px;color:var(--muted);background:rgba(10,24,52,.34);border:1px dashed rgba(148,184,230,.22);
   border-radius:15px;padding:11px 12px;line-height:1.55;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .main{flex:1;min-width:0;padding:26px 30px 18px}
 .topbar{position:sticky;top:14px;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:15px 18px;margin-bottom:20px;
-  border:1px solid var(--stroke);border-radius:22px;background:linear-gradient(140deg,rgba(23,43,82,.70),rgba(8,17,38,.60));
+  border:1px solid var(--stroke);border-radius:22px;background:linear-gradient(140deg,rgba(13,28,58,.80),rgba(4,11,26,.74));
   -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:var(--shadow)}
 .topbar h1{margin:0;font-size:26px;letter-spacing:-.01em}.topbar p{margin:3px 0 0;color:var(--muted);font-size:13.5px}
 .actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
-input,select{background:rgba(7,17,38,.62);border:1px solid var(--stroke);color:var(--ink);border-radius:13px;padding:10px 13px;font:inherit;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+input,select{background:rgba(4,11,26,.70);border:1px solid var(--stroke);color:var(--ink);border-radius:13px;padding:10px 13px;font:inherit;
+  box-shadow:inset 0 1px 0 rgba(203,225,255,.06);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 input::placeholder{color:var(--muted-2)}
-input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #5aa9dd;outline-offset:2px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .card,.panel{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
   border:1px solid var(--stroke);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card::after,.panel::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(120deg,rgba(255,255,255,.10),transparent 34%);opacity:.55}
-.card:hover,.panel:hover{transform:translateY(-2px);border-color:rgba(125,211,252,.42);
-  box-shadow:0 26px 54px rgba(2,8,23,.48),inset 0 1px 0 rgba(255,255,255,.20)}
+  background:linear-gradient(120deg,rgba(203,225,255,.045),transparent 34%);opacity:.5}
+.card:hover,.panel:hover{transform:translateY(-2px);border-color:rgba(110,165,220,.30);
+  box-shadow:0 24px 50px rgba(1,5,16,.56),inset 0 1px 0 rgba(203,225,255,.12)}
 .card>* ,.panel>*{position:relative;z-index:1}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;z-index:2;background:linear-gradient(90deg,var(--a,#38bdf8),rgba(255,255,255,.06));box-shadow:0 0 18px var(--a,#38bdf8)}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;z-index:2;background:linear-gradient(90deg,var(--a,#2f7fb8),rgba(148,184,230,.04));box-shadow:0 0 8px var(--a,#2f7fb8)}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted-2);font-weight:650}
 .value{font-size:30px;font-weight:750;margin:7px 0 4px;font-variant-numeric:tabular-nums;color:#fff}
 .sub{font-size:13px;color:var(--muted)}.sub b{color:#5eead4}
@@ -71,88 +96,97 @@ input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid 
 .panel h2{margin:0 0 4px;font-size:17px;color:#fff}.panel .psub{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.6}
 .row{display:grid;grid-template-columns:118px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
 button.row{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:12px;padding-left:8px;padding-right:8px}
-button.row:hover{background:rgba(255,255,255,.065);box-shadow:inset 0 0 0 1px var(--stroke-soft)}
-.track{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.07);border-radius:99px;height:16px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(2,8,23,.38)}
-.fill{height:100%;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 14px rgba(56,189,248,.28)}
+button.row:hover{background:rgba(148,184,230,.045);box-shadow:inset 0 0 0 1px var(--stroke-soft)}
+.track{background:rgba(148,184,230,.07);border:1px solid rgba(148,184,230,.06);border-radius:99px;height:16px;overflow:hidden;box-shadow:inset 0 2px 5px rgba(2,8,23,.38)}
+.fill{height:100%;border-radius:99px;opacity:.88;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 0 7px rgba(36,110,180,.14)}
 .val{text-align:right;font-variant-numeric:tabular-nums}.val span{color:var(--muted-2);font-size:12px}
 .insight{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke-soft);font-size:13.5px;line-height:1.55;color:#e6eefb}
 .insight:last-child{border:none}
-.ico{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:linear-gradient(145deg,rgba(125,211,252,.24),rgba(255,255,255,.06));
-  border:1px solid rgba(125,211,252,.30);color:#8fd8ff;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.ico{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:linear-gradient(145deg,rgba(70,130,195,.16),rgba(10,24,52,.30));
+  border:1px solid rgba(110,165,220,.22);color:#8fc3e8;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(203,225,255,.13)}
+.ico svg{width:17px;height:17px}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
-.chip{background:rgba(255,255,255,.065);border:1px solid var(--stroke-soft);border-radius:99px;padding:7px 13px;font-size:13px;color:var(--muted);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.chip{background:rgba(10,24,52,.38);border:1px solid var(--stroke-soft);border-radius:99px;padding:7px 13px;font-size:13px;color:var(--muted);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(203,225,255,.07)}
 .chip b{color:#fff}
-.tablewrap{overflow-x:auto;border:1px solid var(--stroke);border-radius:18px;background:rgba(6,14,31,.72);
-  -webkit-backdrop-filter:blur(16px) saturate(135%);backdrop-filter:blur(16px) saturate(135%);
-  box-shadow:var(--shadow);margin-bottom:16px;scrollbar-color:rgba(125,211,252,.45) rgba(255,255,255,.06)}
-.panel .tablewrap{margin-bottom:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tablewrap{overflow-x:auto;border:1px solid var(--stroke);border-radius:18px;background:rgba(3,9,22,.82);
+  -webkit-backdrop-filter:blur(16px) saturate(108%);backdrop-filter:blur(16px) saturate(108%);
+  box-shadow:var(--shadow);margin-bottom:16px;scrollbar-color:rgba(110,165,220,.32) rgba(148,184,230,.04)}
+.panel .tablewrap{margin-bottom:0;box-shadow:inset 0 1px 0 rgba(203,225,255,.05)}
 table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
 th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted-2);padding:14px 16px;
-  border-bottom:1px solid var(--stroke);background:rgba(255,255,255,.065);white-space:nowrap}
-td{padding:13px 16px;border-bottom:1px solid rgba(191,219,254,.10);font-variant-numeric:tabular-nums;white-space:nowrap;color:#eaf2ff}
+  border-bottom:1px solid var(--stroke);background:rgba(148,184,230,.045);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid rgba(148,184,230,.08);font-variant-numeric:tabular-nums;white-space:nowrap;color:#eaf2ff}
 tbody tr{transition:background .15s}
-tbody tr:hover{background:rgba(125,211,252,.075)}tbody tr.clickable{cursor:pointer}tbody tr.selected{background:rgba(56,189,248,.16)}
+tbody tr:hover{background:rgba(110,165,220,.05)}tbody tr.clickable{cursor:pointer}tbody tr.selected{background:rgba(36,110,180,.12)}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:650;border:1px solid;
-  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 0 rgba(203,225,255,.10)}
 .green{color:#6ee7b7;border-color:rgba(52,211,153,.46);background:rgba(52,211,153,.13)}
-.blue{color:#8fd8ff;border-color:rgba(56,189,248,.46);background:rgba(56,189,248,.13)}
+.blue{color:#7cc4ee;border-color:rgba(56,189,248,.46);background:rgba(56,189,248,.13)}
 .amber{color:#fde68a;border-color:rgba(251,191,36,.46);background:rgba(251,191,36,.13)}
 .rose{color:#fda4af;border-color:rgba(251,113,133,.46);background:rgba(251,113,133,.13)}
 .footer{margin-top:28px;text-align:center;color:var(--muted-2);font-size:12.5px}
-.menu{display:none}
+.menu{display:none}.menu svg{width:20px;height:20px}
 .funnel{display:flex;flex-direction:column;gap:8px}
 .stage{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:center;font-size:13.5px}
 .stagebar{height:34px;border-radius:11px;display:flex;align-items:center;padding:0 12px;font-weight:750;color:#06121f;min-width:90px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 10px 22px rgba(2,8,23,.30)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 8px 18px rgba(1,5,16,.36)}
 .conv{text-align:center;color:var(--muted);font-size:12.5px;padding:2px 0}
 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-.mini .card{padding:14px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035))}.mini .value{font-size:22px}
+.mini .card{padding:14px;background:linear-gradient(145deg,rgba(148,184,230,.045),rgba(10,24,52,.30))}.mini .value{font-size:22px}
 .sliderrow{display:grid;grid-template-columns:118px 1fr 76px;gap:12px;align-items:center;padding:9px 0;font-size:13.5px}
-input[type=range]{width:100%;accent-color:#38bdf8;padding:0;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.btn{background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.045));border:1px solid var(--stroke);color:var(--ink);
+input[type=range]{width:100%;accent-color:#2f7fb8;padding:0;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.btn{background:linear-gradient(145deg,rgba(148,184,230,.06),rgba(10,24,52,.34));border:1px solid var(--stroke);color:var(--ink);
   border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 22px rgba(2,8,23,.24);transition:.18s}
-.btn:hover{border-color:rgba(125,211,252,.55);background:rgba(56,189,248,.16);color:#fff;transform:translateY(-1px)}
+  box-shadow:inset 0 1px 0 rgba(203,225,255,.09),0 8px 18px rgba(1,5,16,.32);transition:.18s}
+.btn:hover{border-color:rgba(110,165,220,.38);background:rgba(36,110,180,.12);color:#fff;transform:translateY(-1px)}
 .delta-up{color:#5eead4;font-weight:700}.delta-down{color:#fda4af;font-weight:700}
-.heat-good{background:rgba(52,211,153,.16)!important}.heat-mid{background:rgba(251,191,36,.14)!important}.heat-bad{background:rgba(251,113,133,.15)!important}
+.heat-good{background:rgba(52,211,153,.11)!important}.heat-mid{background:rgba(251,191,36,.10)!important}.heat-bad{background:rgba(251,113,133,.11)!important}
 .anomaly{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke-soft);font-size:13.5px;line-height:1.55;align-items:flex-start;color:#e6eefb}
 .anomaly:last-child{border:none}.anomaly .badge{flex:0 0 auto;margin-top:2px}
 .trend{display:flex;align-items:flex-end;gap:14px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--stroke)}
 .tcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11.5px;color:var(--muted)}
 .tbars{display:flex;align-items:flex-end;gap:3px;height:130px}
-.tbar{width:16px;border-radius:6px 6px 0 0;opacity:.94;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 16px rgba(56,189,248,.20)}
+.tbar{width:16px;border-radius:6px 6px 0 0;opacity:.86;box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 0 7px rgba(36,110,180,.10)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
-code{background:rgba(255,255,255,.08);border:1px solid var(--stroke-soft);border-radius:6px;padding:1px 5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;opacity:.88;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border-radius:6px;padding:1px 5px}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}}
 @media(max-width:860px){
-  .sidebar{position:fixed;left:0;transform:translateX(-105%);transition:.22s;z-index:30;background:linear-gradient(155deg,rgba(13,31,66,.94),rgba(6,14,31,.92))}
-  .sidebar.open{transform:none}
-  .menu{display:block;background:rgba(255,255,255,.08);border:1px solid var(--stroke);color:#fff;border-radius:11px;padding:8px 12px;font-size:18px}
+  .sidebar,.sidebar.collapsed{position:fixed;left:0;width:min(282px,86vw);flex-basis:auto;padding:22px 16px;
+    transform:translateX(-105%);z-index:30;background:linear-gradient(155deg,rgba(9,22,48,.97),rgba(3,9,22,.96))}
+  .sidebar.open{transform:none;box-shadow:24px 0 60px rgba(0,0,0,.55)}
+  .sidebar.collapsed .brand{flex-direction:row}
+  .sidebar.collapsed .brand-text,.sidebar.collapsed .nav-label{display:block}
+  .sidebar.collapsed .foot{display:block}
+  .sidebar.collapsed .nav a{justify-content:flex-start;padding-left:12px;padding-right:12px}
+  .collapse-btn{display:none}
+  .menu{display:grid;place-items:center;width:40px;height:40px;background:rgba(10,24,52,.45);border:1px solid var(--stroke);color:#dcecfb;border-radius:11px;cursor:pointer}
+  .menu svg{width:20px;height:20px}
   .main{padding:16px 12px}.kpis,.mini{grid-template-columns:1fr}.row{grid-template-columns:88px 1fr 72px}.actions{margin-left:0}
   .stage{grid-template-columns:96px 1fr 92px}.sliderrow{grid-template-columns:88px 1fr 64px}.topbar h1{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){
   .sidebar,.topbar,.card,.panel,.tablewrap,.chip,.btn,input,select{-webkit-backdrop-filter:none;backdrop-filter:none}
-  .card,.panel{background:#10203f}.sidebar,.topbar{background:#0b1a36}.tablewrap{background:#081426}}
+  .card,.panel{background:#0a1830}.sidebar,.topbar{background:#071426}.tablewrap{background:#040d1c}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  .card,.panel{background:#122544}.sidebar,.topbar{background:#0c1e3e}.tablewrap{background:#081426}}
+  .card,.panel{background:#0b1a34}.sidebar,.topbar{background:#08162c}.tablewrap{background:#040d1c}}
 </style></head><body>
 <div class="app">
+<div class="scrim" id="scrim" aria-hidden="true"></div>
 <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="mark">₹</div><div><b>Channel Performance</b><small>Dashboard</small></div></div>
+  <div class="brand"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 19.5v-6M12 19.5v-11M18.5 19.5V5"/><path d="M3.5 19.5h17"/></svg></div><div class="brand-text"><b>Channel Performance</b><small>Dashboard</small></div><button class="collapse-btn" id="collapseBtn" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6"/></svg></button></div>
   <nav class="nav" aria-label="Primary">
-    <a class="active" href="#overview">▦&nbsp; Overview</a><a href="#funnel">▽&nbsp; Funnel</a>
-    <a href="#unit">₹&nbsp; CAC · LTV · Payback</a><a href="#cohorts">▤&nbsp; Cohorts</a>
-    <a href="#forecast">↗&nbsp; Forecast</a><a href="#simulator">⇄&nbsp; Budget Simulator</a><a href="#anomalies">!&nbsp; Anomalies</a>
-    <a href="#drilldown">◎&nbsp; Channel Drilldown</a><a href="#method">↗&nbsp; Method</a>
+    <a class="active" href="#overview" title="Overview" aria-label="Overview"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="nav-label">Overview</span></a><a href="#funnel" title="Funnel" aria-label="Funnel"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6.2 7.2V19l-3.6 1.8v-8.6L4 5Z"/><path d="M7.5 8.5h9"/></svg></span><span class="nav-label">Funnel</span></a>
+    <a href="#unit" title="CAC · LTV · Payback" aria-label="CAC · LTV · Payback"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M4 10h16"/><circle cx="16.6" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">CAC · LTV · Payback</span></a><a href="#cohorts" title="Cohorts" aria-label="Cohorts"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.2" r="3.2"/><path d="M3.8 19.2c.7-2.9 2.7-4.4 5.2-4.4s4.5 1.5 5.2 4.4"/><path d="M15.6 5.4a3.2 3.2 0 0 1 0 5.9M17.4 15c1.6.7 2.6 2.1 3 4.2"/></svg></span><span class="nav-label">Cohorts</span></a>
+    <a href="#forecast" title="Forecast" aria-label="Forecast"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v15.5h16"/><path d="m6.5 15 3.8-3.6 3 2.2 4.4-5"/><path d="M14.6 8.6h3.1v3.1" stroke-dasharray="0.1 3.2"/></svg></span><span class="nav-label">Forecast</span></a><a href="#simulator" title="Budget Simulator" aria-label="Budget Simulator"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="nav-label">Budget Simulator</span></a><a href="#anomalies" title="Anomalies" aria-label="Anomalies"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.2-5.5 3.6 10 2.4-4.5H21"/></svg></span><span class="nav-label">Anomalies</span></a>
+    <a href="#drilldown" title="Channel Drilldown" aria-label="Channel Drilldown"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V10M10 20V5M15 20v-8" opacity=".55"/><circle cx="15.5" cy="14.5" r="4.6"/><path d="m19 18 2.4 2.4"/></svg></span><span class="nav-label">Channel Drilldown</span></a><a href="#method" title="Method" aria-label="Method"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.2C10.2 4.8 7.6 4.3 4.5 4.8v13.4c3.1-.5 5.7 0 7.5 1.4 1.8-1.4 4.4-1.9 7.5-1.4V4.8c-3.1-.5-5.7 0-7.5 1.4Z"/><path d="M12 6.2v13.4"/></svg></span><span class="nav-label">Method</span></a>
   </nav>
   <div class="foot">Demo workspace<br>All data is fictional.<br>Jul–Dec 2026 · 30 channel-months</div>
 </aside>
 <main class="main">
   <header class="topbar">
-    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <button class="menu" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
     <div><h1>Channel Performance Overview</h1><p>Budget follows qualified pipeline and unit economics, not raw lead volume</p></div>
     <div class="actions">
       <input id="q" type="search" placeholder="Search channel…" aria-label="Search channel">
@@ -170,10 +204,10 @@ code{background:rgba(255,255,255,.08);border:1px solid var(--stroke-soft);border
   <section class="grid" id="channels">
     <div class="panel"><h2>ROAS by Channel</h2><p class="psub">Revenue per rupee of spend — click a channel to drill down</p><div id="bars"></div></div>
     <div class="panel"><h2>What This Says</h2><p class="psub">Decision read-out from the fictional data</p>
-      <div class="insight"><div class="ico">↗</div><div><b>Shift budget to Webinars.</b><br>7.53x ROAS, 13.70x LTV:CAC, 2.3-month payback — strongest on every lens.</div></div>
-      <div class="insight"><div class="ico">◎</div><div><b>Search Ads is the efficient scaler.</b><br>Lowest CAC (₹17,610) and best qualification rate (38.9%).</div></div>
-      <div class="insight"><div class="ico">!</div><div><b>Watch Social Ads.</b><br>Lowest ROAS (4.06x), weakest LTV:CAC (6.50x), slowest payback (4.2 mo).</div></div>
-      <div class="insight"><div class="ico">₹</div><div><b>Organic is cheap, not scalable.</b><br>₹3,339 per qualified lead, but only 18 qualified leads and 2 deals.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 16.5 5.2-5 3.4 3L19 8"/><path d="M14.8 8H19v4.2"/></svg></div><div><b>Shift budget to Webinars.</b><br>7.53x ROAS, 13.70x LTV:CAC, 2.3-month payback — strongest on every lens.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg></div><div><b>Search Ads is the efficient scaler.</b><br>Lowest CAC (₹17,610) and best qualification rate (38.9%).</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.2 21 19.5H3L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.9" r="1" fill="currentColor" stroke="none"/></svg></div><div><b>Watch Social Ads.</b><br>Lowest ROAS (4.06x), weakest LTV:CAC (6.50x), slowest payback (4.2 mo).</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19C5 11.5 10 5.8 19.5 4.8c-.6 9.6-5.6 14.7-12.8 14.7"/><path d="M5 19c1.8-5.2 5-8.6 9.5-10.8"/></svg></div><div><b>Organic is cheap, not scalable.</b><br>₹3,339 per qualified lead, but only 18 qualified leads and 2 deals.</div></div>
     </div>
   </section>
 
@@ -233,10 +267,10 @@ code{background:rgba(255,255,255,.08);border:1px solid var(--stroke-soft);border
     <div class="panel" id="anomalies"><h2>Anomaly Detection</h2>
       <p class="psub" id="anomalySub"></p><div id="anomalyList"></div></div>
     <div class="panel"><h2>How to Read Anomalies</h2><p class="psub">A flag means “investigate”, not “error”.</p>
-      <div class="insight"><div class="ico">₹</div><div><b>Spend spike</b> — budget was pushed hard that month; check whether pipeline followed.</div></div>
-      <div class="insight"><div class="ico">!</div><div><b>Cost/qualified spike</b> — lead quality or auction prices worsened; check targeting.</div></div>
-      <div class="insight"><div class="ico">↗</div><div><b>ROAS spike</b> — a few large deals can swing a small month; verify before scaling.</div></div>
-      <div class="insight"><div class="ico">◎</div><div><b>Method</b> — each channel-month is compared with that channel's own median across 6 months; ±75% or more is flagged. Median, not mean, so one wild month cannot hide itself.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M4 10h16"/><circle cx="16.6" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg></div><div><b>Spend spike</b> — budget was pushed hard that month; check whether pipeline followed.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 4.5H12l7.5 7.5-7.5 7.5L4.5 12V4.5Z"/><circle cx="8.4" cy="8.4" r="1.3"/></svg></div><div><b>Cost/qualified spike</b> — lead quality or auction prices worsened; check targeting.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 16.5 5.2-5 3.4 3L19 8"/><path d="M14.8 8H19v4.2"/></svg></div><div><b>ROAS spike</b> — a few large deals can swing a small month; verify before scaling.</div></div>
+      <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M6 20h12M12 6.5H6m6 0h6"/><path d="M6 6.5 3.6 12a2.9 2.9 0 0 0 4.8 0L6 6.5ZM18 6.5 15.6 12a2.9 2.9 0 0 0 4.8 0L18 6.5Z"/></svg></div><div><b>Method</b> — each channel-month is compared with that channel's own median across 6 months; ±75% or more is flagged. Median, not mean, so one wild month cannot hide itself.</div></div>
     </div>
   </section>
 
@@ -426,8 +460,8 @@ function selectChannel(name,scroll){
             d.ratio>=7.5?"Healthy — hold or grow selectively; watch CAC trend month to month.":
             "Watch — weakest unit economics; fix qualification/retention before adding budget.";
   $("drillInsights").innerHTML=
-    '<div class="insight"><div class="ico">↗</div><div><b>Best month '+best.month+':</b> '+best.roas.toFixed(2)+'x ROAS on '+inr(best.spend_inr)+' spend. <b>Worst month '+worst.month+':</b> '+worst.roas.toFixed(2)+'x ROAS on '+inr(worst.spend_inr)+' spend.</div></div>'+
-    '<div class="insight"><div class="ico">◎</div><div><b>Recommendation:</b> '+rec+'</div></div>';
+    '<div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5.5" width="16" height="15" rx="2.2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></div><div><b>Best month '+best.month+':</b> '+best.roas.toFixed(2)+'x ROAS on '+inr(best.spend_inr)+' spend. <b>Worst month '+worst.month+':</b> '+worst.roas.toFixed(2)+'x ROAS on '+inr(worst.spend_inr)+' spend.</div></div>'+
+    '<div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg></div><div><b>Recommendation:</b> '+rec+'</div></div>';
   const maxRoas=Math.max(...months.map(r=>r.roas),0.01);
   $("drillTrend").innerHTML=months.map(r=>
     '<div class="tcol"><div class="tbars"><div class="tbar" title="'+r.month+" ROAS "+r.roas.toFixed(2)+'x" style="height:'+(r.roas/maxRoas*130)+'px;background:'+d.color+'"></div></div><div>'+r.roas.toFixed(1)+'x</div><div>'+r.month.slice(5)+"/"+r.month.slice(2,4)+"</div></div>").join("");
@@ -446,10 +480,26 @@ $("exportCsv").addEventListener("click",()=>{
   a.download="fictional_channel_unit_economics.csv";a.click();URL.revokeObjectURL(a.href);});
 $("q").addEventListener("input",renderFiltered);
 $("band").addEventListener("change",renderFiltered);
-$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+const sidebarEl=$("sidebar"),scrimEl=$("scrim"),collapseBtn=$("collapseBtn");
+function setCollapsed(v){sidebarEl.classList.toggle("collapsed",v);
+  collapseBtn.setAttribute("aria-expanded",String(!v));
+  collapseBtn.setAttribute("aria-label",v?"Expand sidebar":"Collapse sidebar");
+  collapseBtn.title=v?"Expand sidebar":"Collapse sidebar";
+  try{localStorage.setItem("channelSidebarCollapsed",v?"1":"0");}catch(e){}}
+try{if(localStorage.getItem("channelSidebarCollapsed")==="1")setCollapsed(true);}catch(e){}
+collapseBtn.addEventListener("click",()=>setCollapsed(!sidebarEl.classList.contains("collapsed")));
+function setDrawer(v){sidebarEl.classList.toggle("open",v);scrimEl.classList.toggle("show",v);
+  $("menuBtn").setAttribute("aria-expanded",String(v));}
+$("menuBtn").addEventListener("click",()=>setDrawer(!sidebarEl.classList.contains("open")));
+scrimEl.addEventListener("click",()=>setDrawer(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false);
+  if(e.key==="["&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&window.innerWidth>860)
+    setCollapsed(!sidebarEl.classList.contains("collapsed"));});
+window.addEventListener("resize",()=>{if(window.innerWidth>860)setDrawer(false);});
 document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{
   document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));
-  a.classList.add("active");$("sidebar").classList.remove("open");}));
+  a.classList.add("active");setDrawer(false);
+  a.scrollIntoView({block:"nearest",behavior:"smooth"});}));
 function regress(ys){
   const xs=ys.map((_,i)=>i),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
   const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0);
@@ -465,7 +515,7 @@ function renderForecast(){
     card("Next-month spend trend",inr(spend.next),"slope "+inr(spend.slope)+"/mo · R² "+spend.r2.toFixed(2),"#38bdf8")+
     card("Next-month qualified",Math.round(qual.next)+" leads","slope "+qual.slope.toFixed(1)+"/mo · R² "+qual.r2.toFixed(2),"#8b5cf6")+
     card("Next-month revenue trend",inr(rev.next),"slope "+inr(rev.slope)+"/mo · R² "+rev.r2.toFixed(2)+" · deals ~"+deals.next.toFixed(1),"#34d399");
-  $("forecastNote").innerHTML='<div class="insight"><div class="ico">!</div><div><b>Do not budget on this forecast.</b><br>Revenue R² is '+rev.r2.toFixed(2)+' and qualified-lead R² is '+qual.r2.toFixed(2)+' — month-to-month swings (Oct spike, Dec dip) dominate any trend. The honest senior read: pipeline is volatile, so plan on cohort quality and unit economics, and collect more months before forecasting.</div></div>';
+  $("forecastNote").innerHTML='<div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4.2 21 19.5H3L12 4.2Z"/><path d="M12 10v4.2"/><circle cx="12" cy="16.9" r="1" fill="currentColor" stroke="none"/></svg></div><div><b>Do not budget on this forecast.</b><br>Revenue R² is '+rev.r2.toFixed(2)+' and qualified-lead R² is '+qual.r2.toFixed(2)+' — month-to-month swings (Oct spike, Dec dip) dominate any trend. The honest senior read: pipeline is volatile, so plan on cohort quality and unit economics, and collect more months before forecasting.</div></div>';
   const impact=(name,change)=>{
     const d=CHANNELS.find(c=>c.name===name),scale=Math.pow(1+change,ELASTICITY);
     return {dSpend:d.spend*change,dRev:d.rev*(scale-1),dDeals:d.deals*(scale-1)};};
@@ -481,7 +531,7 @@ function renderForecast(){
      body:"Marginal ROAS "+(impact("Search Ads",0.2).dRev/impact("Search Ads",0.2).dSpend).toFixed(2)+"x, lowest CAC and best qualification rate — the safer scaler if Webinars capacity is capped."},
     {title:"4 · Fix or cut Social Ads before adding budget",
      body:"Weakest LTV:CAC (6.50x), slowest payback (4.2 mo), Nov cost/qualified spiked +92% vs its median. Reallocate first, re-test creative/audience second."}];
-  $("actionList").innerHTML=actions.map(a=>'<div class="insight"><div class="ico">◎</div><div><b>'+a.title+'</b><br>'+a.body+'</div></div>').join("");
+  $("actionList").innerHTML=actions.map(a=>'<div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.4 2.5 2.5 4.8-5.4"/></svg></div><div><b>'+a.title+'</b><br>'+a.body+'</div></div>').join("");
 }
 renderFunnel();renderUnit();renderForecast();renderCohorts();renderSimulator();renderAnomalies();selectChannel("Webinars",false);
 </script></body></html>

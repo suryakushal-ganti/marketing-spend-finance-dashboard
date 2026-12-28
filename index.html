@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketing Spend — Finance Dashboard</title>
+<meta name="description" content="Channel ROAS and cost per qualified lead dashboard. All data is fictional demo data.">
+<meta name="theme-color" content="#0a1f44">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.20),transparent 60%),linear-gradient(160deg,#070b16,#0b1120);color:#e2e8f0}
+a{color:#7dd3fc}.app{display:flex;min-height:100vh}
+.sidebar{width:248px;flex:0 0 248px;padding:22px 16px;background:rgba(10,15,30,.86);border-right:1px solid #1e293b;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0d2a5c,#155e9c);display:grid;place-items:center;font-weight:800;color:#fff}
+.brand b{font-size:16px}.brand small{display:block;color:#94a3b8;font-size:12px}
+.nav{display:flex;flex-direction:column;gap:4px}.nav a{color:#94a3b8;text-decoration:none;padding:11px 12px;border-radius:11px;font-weight:550}
+.nav a:hover{background:#16213c;color:#fff}.nav a.active{background:linear-gradient(90deg,rgba(13,42,92,.95),rgba(56,189,248,.16));color:#fff;box-shadow:inset 0 0 0 1px rgba(56,189,248,.35)}
+.foot{margin-top:auto;font-size:12.5px;color:#94a3b8;border:1px dashed #334155;border-radius:12px;padding:10px 12px;line-height:1.5}
+.main{flex:1;min-width:0;padding:26px 30px 18px}
+.topbar{position:sticky;top:14px;z-index:20;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 18px;margin-bottom:20px;border:1px solid rgba(56,189,248,.18);border-radius:18px;background:rgba(7,17,38,.8);backdrop-filter:blur(14px)}
+.topbar h1{margin:0;font-size:26px}.topbar p{margin:3px 0 0;color:#94a3b8;font-size:13.5px}
+.actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+input,select{background:rgba(15,23,42,.92);border:1px solid #1e293b;color:#e2e8f0;border-radius:11px;padding:10px 13px;font:inherit}
+input:focus,select:focus{outline:2px solid #7dd3fc;outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.card,.panel{background:linear-gradient(160deg,#111c33,#0f172a);border:1px solid #1e293b;border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:.18s}
+.card:hover,.panel:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.35)}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a,#38bdf8),transparent)}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#94a3b8;font-weight:600}
+.value{font-size:30px;font-weight:750;margin:7px 0 4px;font-variant-numeric:tabular-nums}.sub{font-size:13px;color:#94a3b8}.sub b{color:#34d399}
+.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:16px}
+.panel h2{margin:0 0 4px;font-size:17px}.panel .psub{margin:0 0 16px;color:#94a3b8;font-size:13px}
+.row{display:grid;grid-template-columns:118px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+.track{background:#16213c;border-radius:99px;height:16px;overflow:hidden}.fill{height:100%;border-radius:99px}
+.val{text-align:right;font-variant-numeric:tabular-nums}.val span{color:#64748b;font-size:12px}
+.insight{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(30,41,59,.7);font-size:13.5px;line-height:1.5}
+.insight:last-child{border:none}.ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#16213c;color:#38bdf8;display:grid;place-items:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.chip{background:#131f3a;border:1px solid #1e293b;border-radius:99px;padding:7px 13px;font-size:13px;color:#94a3b8}.chip b{color:#fff}
+.tablewrap{overflow-x:auto;border:1px solid #1e293b;border-radius:16px;background:rgba(13,20,38,.94);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:14px 16px;border-bottom:1px solid #1e293b;background:rgba(22,33,60,.55)}
+td{padding:13px 16px;border-bottom:1px solid rgba(30,41,59,.65);font-variant-numeric:tabular-nums}
+tbody tr:hover{background:rgba(56,189,248,.06)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
+.green{color:#6ee7b7;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+.blue{color:#7dd3fc;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.1)}
+.amber{color:#fcd34d;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+.footer{margin-top:28px;text-align:center;color:#64748b;font-size:12.5px}
+.menu{display:none}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:860px){.sidebar{position:fixed;left:0;transform:translateX(-105%);transition:.22s;z-index:30}.sidebar.open{transform:none}
+.menu{display:block;background:#0f172a;border:1px solid #1e293b;color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
+.main{padding:16px 12px}.kpis{grid-template-columns:1fr}.row{grid-template-columns:88px 1fr 72px}.actions{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="mark">₹</div><div><b>Spend Finance</b><small>Marketing Dashboard</small></div></div>
+  <nav class="nav" aria-label="Primary">
+    <a class="active" href="#overview">▦&nbsp; Overview</a><a href="#channels">▥&nbsp; Channels</a>
+    <a href="#table">▤&nbsp; Channel Table</a><a href="#method">↗&nbsp; Method</a>
+  </nav>
+  <div class="foot">Demo workspace<br>All data is fictional.<br>Jul–Dec 2026 · 30 channel-months</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
+    <div><h1>Marketing Spend Overview</h1><p>Budget follows qualified pipeline, not raw lead volume</p></div>
+    <div class="actions">
+      <input id="q" type="search" placeholder="Search channel…" aria-label="Search channel">
+      <select id="band" aria-label="Filter by ROAS band"><option value="">All ROAS bands</option><option value="high">High · 5x+</option><option value="mid">Mid · 4.5–5x</option><option value="low">Watch · under 4.5x</option></select>
+    </div>
+  </header>
+
+  <section class="kpis" id="overview" aria-label="Key metrics">
+    <div class="card" style="--a:#38bdf8"><div class="label">Total Spend</div><div class="value">₹30.19L</div><div class="sub">INR 3,018,940 · fictional</div></div>
+    <div class="card" style="--a:#34d399"><div class="label">Revenue</div><div class="value">₹1.74Cr</div><div class="sub">INR 17,388,823 · fictional</div></div>
+    <div class="card" style="--a:#fbbf24"><div class="label">Blended ROAS</div><div class="value">5.76x</div><div class="sub"><b>Webinars lead at 7.53x</b></div></div>
+    <div class="card" style="--a:#8b5cf6"><div class="label">Qualified Leads</div><div class="value">606</div><div class="sub">of 1,837 leads · ₹4,982 / qualified</div></div>
+  </section>
+
+  <section class="grid" id="channels">
+    <div class="panel"><h2>ROAS by Channel</h2><p class="psub">Revenue per rupee of spend — higher is more efficient</p><div id="bars"></div></div>
+    <div class="panel"><h2>What This Says</h2><p class="psub">Decision read-out from the fictional data</p>
+      <div class="insight"><div class="ico">↗</div><div><b>Shift budget to Webinars.</b><br>7.53x ROAS and 53 deals — the strongest qualified pipeline.</div></div>
+      <div class="insight"><div class="ico">◎</div><div><b>Search Ads is the efficient scaler.</b><br>5.73x ROAS at ₹4,634 per qualified lead.</div></div>
+      <div class="insight"><div class="ico">!</div><div><b>Watch Social Ads.</b><br>Lowest ROAS at 4.06x despite 285 leads — volume without quality.</div></div>
+      <div class="insight"><div class="ico">₹</div><div><b>Organic is cheap, not scalable.</b><br>₹3,339 per qualified lead, but only 18 qualified leads.</div></div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="table">
+    <span class="chip"><b id="count">5</b> channels shown</span>
+    <span class="chip">143 deals won</span><span class="chip">Qualified rate <b>33%</b></span>
+  </div>
+  <div class="tablewrap"><table aria-label="Channel performance">
+    <thead><tr><th>Channel</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>Cost / Qualified</th><th>ROAS</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+
+  <section class="panel" id="method" style="margin-top:16px"><h2>Method</h2>
+    <p class="psub" style="margin:0">Python (standard library only) aggregates <code>fictional_marketing_spend.csv</code> by channel: cost per qualified lead = spend ÷ qualified leads; ROAS = revenue ÷ spend. Run <code>python3 analysis.py</code> to reproduce every number on this page. Caveats: last-touch style attribution, Organic cost is modelled, and all figures are fictional demonstration data — not business results.</p>
+  </section>
+  <footer class="footer">Marketing Spend / Finance Dashboard — a clean-room portfolio project by Surya Kushal Ganti. Fictional demo data only.</footer>
+</main></div>
+<script>
+const DATA=[
+{name:"Webinars",spend:996427,leads:655,q:196,deals:53,rev:7501022,cpq:5084,roas:7.53,color:"#34d399"},
+{name:"Search Ads",spend:704391,leads:391,q:152,deals:40,rev:4033750,cpq:4634,roas:5.73,color:"#38bdf8"},
+{name:"Partners",spend:784747,leads:457,q:138,deals:29,rev:3656036,cpq:5687,roas:4.66,color:"#8b5cf6"},
+{name:"Organic",spend:60101,leads:49,q:18,deals:2,rev:276141,cpq:3339,roas:4.59,color:"#fbbf24"},
+{name:"Social Ads",spend:473274,leads:285,q:102,deals:19,rev:1921874,cpq:4640,roas:4.06,color:"#fb7185"}];
+const fmt=n=>n.toLocaleString("en-IN");
+const band=r=>r>=5?"high":r>=4.5?"mid":"low";
+const badge=r=>r>=5?'<span class="badge green">'+r.toFixed(2)+'x</span>':r>=4.5?'<span class="badge blue">'+r.toFixed(2)+'x</span>':'<span class="badge amber">'+r.toFixed(2)+'x</span>';
+function render(){
+  const q=document.getElementById("q").value.toLowerCase(), b=document.getElementById("band").value;
+  const rows=DATA.filter(d=>d.name.toLowerCase().includes(q)&&(!b||band(d.roas)===b));
+  document.getElementById("count").textContent=rows.length;
+  document.getElementById("bars").innerHTML=rows.map(d=>
+    '<div class="row"><div>'+d.name+'</div><div class="track"><div class="fill" style="width:'+(d.roas/7.53*100)+'%;background:'+d.color+'"></div></div><div class="val">'+d.roas.toFixed(2)+'x <span>ROAS</span></div></div>').join("")||'<p class="sub">No channels match the filter.</p>';
+  document.getElementById("tbody").innerHTML=rows.map(d=>
+    "<tr><td><b>"+d.name+"</b></td><td>"+fmt(d.spend)+"</td><td>"+fmt(d.leads)+"</td><td>"+fmt(d.q)+"</td><td>"+d.deals+"</td><td>"+fmt(d.rev)+"</td><td>₹"+fmt(d.cpq)+"</td><td>"+badge(d.roas)+"</td></tr>").join("")||'<tr><td colspan="8">No channels match the filter.</td></tr>';
+}
+document.getElementById("q").addEventListener("input",render);
+document.getElementById("band").addEventListener("change",render);
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
+render();
+</script></body></html>

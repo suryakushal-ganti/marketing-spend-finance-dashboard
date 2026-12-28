@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marketing Spend — Finance Dashboard</title>
-<meta name="description" content="Channel ROAS and cost per qualified lead dashboard. All data is fictional demo data.">
+<meta name="description" content="Advanced marketing finance dashboard: funnel, CAC/LTV/payback, cohorts, budget simulator, anomalies and channel drilldown. All data is fictional demo data.">
 <meta name="theme-color" content="#0a1f44">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(56,189,248,.20),transparent 60%),linear-gradient(160deg,#070b16,#0b1120);color:#e2e8f0}
 a{color:#7dd3fc}.app{display:flex;min-height:100vh}
-.sidebar{width:248px;flex:0 0 248px;padding:22px 16px;background:rgba(10,15,30,.86);border-right:1px solid #1e293b;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.sidebar{width:248px;flex:0 0 248px;padding:22px 16px;background:rgba(10,15,30,.86);border-right:1px solid #1e293b;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;overflow-y:auto}
 .brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0d2a5c,#155e9c);display:grid;place-items:center;font-weight:800;color:#fff}
 .brand b{font-size:16px}.brand small{display:block;color:#94a3b8;font-size:12px}
 .nav{display:flex;flex-direction:column;gap:4px}.nav a{color:#94a3b8;text-decoration:none;padding:11px 12px;border-radius:11px;font-weight:550}
@@ -19,7 +19,7 @@ a{color:#7dd3fc}.app{display:flex;min-height:100vh}
 .topbar h1{margin:0;font-size:26px}.topbar p{margin:3px 0 0;color:#94a3b8;font-size:13.5px}
 .actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 input,select{background:rgba(15,23,42,.92);border:1px solid #1e293b;color:#e2e8f0;border-radius:11px;padding:10px 13px;font:inherit}
-input:focus,select:focus{outline:2px solid #7dd3fc;outline-offset:1px}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #7dd3fc;outline-offset:1px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
 .card,.panel{background:linear-gradient(160deg,#111c33,#0f172a);border:1px solid #1e293b;border-radius:16px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;transition:.18s}
 .card:hover,.panel:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.35)}
@@ -27,44 +27,73 @@ input:focus,select:focus{outline:2px solid #7dd3fc;outline-offset:1px}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:#94a3b8;font-weight:600}
 .value{font-size:30px;font-weight:750;margin:7px 0 4px;font-variant-numeric:tabular-nums}.sub{font-size:13px;color:#94a3b8}.sub b{color:#34d399}
 .grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;margin-bottom:16px}
-.panel h2{margin:0 0 4px;font-size:17px}.panel .psub{margin:0 0 16px;color:#94a3b8;font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.panel{margin-bottom:16px}.grid .panel,.grid2 .panel{margin-bottom:0}
+.panel h2{margin:0 0 4px;font-size:17px}.panel .psub{margin:0 0 16px;color:#94a3b8;font-size:13px;line-height:1.55}
 .row{display:grid;grid-template-columns:118px 1fr 92px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+button.row{width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:10px}
+button.row:hover{background:rgba(56,189,248,.07)}
 .track{background:#16213c;border-radius:99px;height:16px;overflow:hidden}.fill{height:100%;border-radius:99px}
 .val{text-align:right;font-variant-numeric:tabular-nums}.val span{color:#64748b;font-size:12px}
 .insight{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(30,41,59,.7);font-size:13.5px;line-height:1.5}
 .insight:last-child{border:none}.ico{width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:#16213c;color:#38bdf8;display:grid;place-items:center}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
 .chip{background:#131f3a;border:1px solid #1e293b;border-radius:99px;padding:7px 13px;font-size:13px;color:#94a3b8}.chip b{color:#fff}
-.tablewrap{overflow-x:auto;border:1px solid #1e293b;border-radius:16px;background:rgba(13,20,38,.94);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tablewrap{overflow-x:auto;border:1px solid #1e293b;border-radius:16px;background:rgba(13,20,38,.94);box-shadow:0 18px 40px rgba(0,0,0,.45);margin-bottom:16px}
+.panel .tablewrap{margin-bottom:0;box-shadow:none}
 table{width:100%;border-collapse:collapse;min-width:820px;font-size:14px}
-th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:14px 16px;border-bottom:1px solid #1e293b;background:rgba(22,33,60,.55)}
-td{padding:13px 16px;border-bottom:1px solid rgba(30,41,59,.65);font-variant-numeric:tabular-nums}
-tbody tr:hover{background:rgba(56,189,248,.06)}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;padding:14px 16px;border-bottom:1px solid #1e293b;background:rgba(22,33,60,.55);white-space:nowrap}
+td{padding:13px 16px;border-bottom:1px solid rgba(30,41,59,.65);font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover{background:rgba(56,189,248,.06)}tbody tr.clickable{cursor:pointer}tbody tr.selected{background:rgba(56,189,248,.12)}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
 .green{color:#6ee7b7;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
 .blue{color:#7dd3fc;border-color:rgba(56,189,248,.4);background:rgba(56,189,248,.1)}
 .amber{color:#fcd34d;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1)}
+.rose{color:#fda4af;border-color:rgba(251,113,133,.4);background:rgba(251,113,133,.1)}
 .footer{margin-top:28px;text-align:center;color:#64748b;font-size:12.5px}
 .menu{display:none}
-@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.stage{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:center;font-size:13.5px}
+.stagebar{height:34px;border-radius:10px;display:flex;align-items:center;padding:0 12px;font-weight:700;color:#06121f;min-width:90px}
+.conv{text-align:center;color:#94a3b8;font-size:12.5px;padding:2px 0}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.mini .card{padding:14px}.mini .value{font-size:22px}
+.sliderrow{display:grid;grid-template-columns:118px 1fr 76px;gap:12px;align-items:center;padding:9px 0;font-size:13.5px}
+input[type=range]{width:100%;accent-color:#38bdf8;padding:0}
+.btn{background:#131f3a;border:1px solid #334155;color:#e2e8f0;border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:#38bdf8;color:#fff}
+.delta-up{color:#34d399;font-weight:700}.delta-down{color:#fb7185;font-weight:700}
+.heat-good{background:rgba(52,211,153,.14)!important}.heat-mid{background:rgba(251,191,36,.12)!important}.heat-bad{background:rgba(251,113,133,.13)!important}
+.anomaly{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid rgba(30,41,59,.7);font-size:13.5px;line-height:1.55;align-items:flex-start}
+.anomaly:last-child{border:none}.anomaly .badge{flex:0 0 auto;margin-top:2px}
+.trend{display:flex;align-items:flex-end;gap:14px;height:170px;padding:10px 4px 0;border-bottom:1px solid #1e293b}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font-size:11.5px;color:#94a3b8}
+.tbars{display:flex;align-items:flex-end;gap:3px;height:130px}
+.tbar{width:16px;border-radius:5px 5px 0 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#94a3b8;margin-top:10px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+@media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}}
 @media(max-width:860px){.sidebar{position:fixed;left:0;transform:translateX(-105%);transition:.22s;z-index:30}.sidebar.open{transform:none}
 .menu{display:block;background:#0f172a;border:1px solid #1e293b;color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
-.main{padding:16px 12px}.kpis{grid-template-columns:1fr}.row{grid-template-columns:88px 1fr 72px}.actions{margin-left:0}}
+.main{padding:16px 12px}.kpis,.mini{grid-template-columns:1fr}.row{grid-template-columns:88px 1fr 72px}.actions{margin-left:0}
+.stage{grid-template-columns:96px 1fr 92px}.sliderrow{grid-template-columns:88px 1fr 64px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
   <div class="brand"><div class="mark">₹</div><div><b>Spend Finance</b><small>Marketing Dashboard</small></div></div>
   <nav class="nav" aria-label="Primary">
-    <a class="active" href="#overview">▦&nbsp; Overview</a><a href="#channels">▥&nbsp; Channels</a>
-    <a href="#table">▤&nbsp; Channel Table</a><a href="#method">↗&nbsp; Method</a>
+    <a class="active" href="#overview">▦&nbsp; Overview</a><a href="#funnel">▽&nbsp; Funnel</a>
+    <a href="#unit">₹&nbsp; CAC · LTV · Payback</a><a href="#cohorts">▤&nbsp; Cohorts</a>
+    <a href="#forecast">↗&nbsp; Forecast</a><a href="#simulator">⇄&nbsp; Budget Simulator</a><a href="#anomalies">!&nbsp; Anomalies</a>
+    <a href="#drilldown">◎&nbsp; Channel Drilldown</a><a href="#method">↗&nbsp; Method</a>
   </nav>
   <div class="foot">Demo workspace<br>All data is fictional.<br>Jul–Dec 2026 · 30 channel-months</div>
 </aside>
 <main class="main">
   <header class="topbar">
     <button class="menu" id="menuBtn" aria-label="Toggle navigation">☰</button>
-    <div><h1>Marketing Spend Overview</h1><p>Budget follows qualified pipeline, not raw lead volume</p></div>
+    <div><h1>Marketing Spend Overview</h1><p>Budget follows qualified pipeline and unit economics, not raw lead volume</p></div>
     <div class="actions">
       <input id="q" type="search" placeholder="Search channel…" aria-label="Search channel">
       <select id="band" aria-label="Filter by ROAS band"><option value="">All ROAS bands</option><option value="high">High · 5x+</option><option value="mid">Mid · 4.5–5x</option><option value="low">Watch · under 4.5x</option></select>
@@ -75,54 +104,324 @@ tbody tr:hover{background:rgba(56,189,248,.06)}
     <div class="card" style="--a:#38bdf8"><div class="label">Total Spend</div><div class="value">₹30.19L</div><div class="sub">INR 3,018,940 · fictional</div></div>
     <div class="card" style="--a:#34d399"><div class="label">Revenue</div><div class="value">₹1.74Cr</div><div class="sub">INR 17,388,823 · fictional</div></div>
     <div class="card" style="--a:#fbbf24"><div class="label">Blended ROAS</div><div class="value">5.76x</div><div class="sub"><b>Webinars lead at 7.53x</b></div></div>
-    <div class="card" style="--a:#8b5cf6"><div class="label">Qualified Leads</div><div class="value">606</div><div class="sub">of 1,837 leads · ₹4,982 / qualified</div></div>
+    <div class="card" style="--a:#8b5cf6"><div class="label">Blended CAC</div><div class="value">₹21,111</div><div class="sub">143 deals · fastest payback <b>2.3 mo</b> (Webinars)</div></div>
   </section>
 
   <section class="grid" id="channels">
-    <div class="panel"><h2>ROAS by Channel</h2><p class="psub">Revenue per rupee of spend — higher is more efficient</p><div id="bars"></div></div>
+    <div class="panel"><h2>ROAS by Channel</h2><p class="psub">Revenue per rupee of spend — click a channel to drill down</p><div id="bars"></div></div>
     <div class="panel"><h2>What This Says</h2><p class="psub">Decision read-out from the fictional data</p>
-      <div class="insight"><div class="ico">↗</div><div><b>Shift budget to Webinars.</b><br>7.53x ROAS and 53 deals — the strongest qualified pipeline.</div></div>
-      <div class="insight"><div class="ico">◎</div><div><b>Search Ads is the efficient scaler.</b><br>5.73x ROAS at ₹4,634 per qualified lead.</div></div>
-      <div class="insight"><div class="ico">!</div><div><b>Watch Social Ads.</b><br>Lowest ROAS at 4.06x despite 285 leads — volume without quality.</div></div>
-      <div class="insight"><div class="ico">₹</div><div><b>Organic is cheap, not scalable.</b><br>₹3,339 per qualified lead, but only 18 qualified leads.</div></div>
+      <div class="insight"><div class="ico">↗</div><div><b>Shift budget to Webinars.</b><br>7.53x ROAS, 13.70x LTV:CAC, 2.3-month payback — strongest on every lens.</div></div>
+      <div class="insight"><div class="ico">◎</div><div><b>Search Ads is the efficient scaler.</b><br>Lowest CAC (₹17,610) and best qualification rate (38.9%).</div></div>
+      <div class="insight"><div class="ico">!</div><div><b>Watch Social Ads.</b><br>Lowest ROAS (4.06x), weakest LTV:CAC (6.50x), slowest payback (4.2 mo).</div></div>
+      <div class="insight"><div class="ico">₹</div><div><b>Organic is cheap, not scalable.</b><br>₹3,339 per qualified lead, but only 18 qualified leads and 2 deals.</div></div>
     </div>
+  </section>
+
+  <section class="panel" id="funnel"><h2>Funnel — Leads → Qualified → Deals</h2>
+    <p class="psub">Where volume leaks. Overall: 1,837 leads → 606 qualified (33.0%) → 143 deals (23.6% close rate, 7.8% lead-to-deal). Close-rate 95% Wilson intervals show small channels (Organic: only 18 qualified) are far less certain than they look.</p>
+    <div class="funnel" id="funnelStages"></div>
+    <div class="tablewrap" style="margin-top:16px"><table aria-label="Funnel by channel">
+      <thead><tr><th>Channel</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Qual rate</th><th>Close rate</th><th>Close 95% CI</th><th>Lead → Deal</th><th>Cost / Qualified</th></tr></thead>
+      <tbody id="funnelBody"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="unit"><h2>Unit Economics — CAC, LTV, Payback</h2>
+    <p class="psub">Assumptions stated openly (fictional): 70% gross margin; annual retention Webinars 86%, Search 82%, Partners 80%, Organic 84%, Social 74%. LTV = avg contract value × margin × (1 + r + r²) over 3 years. Payback = CAC ÷ monthly gross profit per customer.</p>
+    <div class="toolbar"><label>Gross margin <input type="range" id="marginSlider" min="40" max="90" step="5" value="70" aria-label="Gross margin percent"> <b id="marginVal">70%</b></label>
+<label>Retention shift <input type="range" id="retSlider" min="-10" max="10" step="2" value="0" aria-label="Retention shift percentage points"> <b id="retVal">0 pp</b></label>
+<span class="chip">Sensitivity: drag to stress-test LTV:CAC and payback</span></div>
+<div id="ltvBars"></div>
+    <div class="tablewrap" style="margin-top:16px"><table aria-label="Unit economics by channel">
+      <thead><tr><th>Channel</th><th>CAC</th><th>Avg contract</th><th>LTV (3-yr)</th><th>LTV:CAC</th><th>Payback</th><th>Retention</th><th>Verdict</th></tr></thead>
+      <tbody id="unitBody"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="cohorts"><h2>Monthly Acquisition Cohorts</h2>
+    <p class="psub">Quality of each month's cohort, not just its size. Oct 2026 is the standout cohort (8.99x ROAS, ₹15,594 CAC); Sep 2026 is the weakest (₹28,519 CAC).</p>
+    <div class="trend" id="cohortTrend" aria-label="Monthly spend versus revenue"></div>
+    <div class="legend"><span><span class="dot" style="background:#38bdf8"></span>Spend</span><span><span class="dot" style="background:#34d399"></span>Revenue</span><span>Each bar scaled to its own series maximum</span></div>
+    <div class="tablewrap" style="margin-top:16px"><table aria-label="Monthly cohorts">
+      <thead><tr><th>Cohort</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>ROAS</th><th>CAC</th><th>Qual rate</th><th>Close rate</th></tr></thead>
+      <tbody id="cohortBody"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="forecast"><h2>Forecast &amp; Marginal Impact</h2>
+    <p class="psub">Linear trend on 6 monthly cohorts, projected one month ahead — shown with its R² so weak trends are not dressed up as certainty. Marginal impact uses the simulator's diminishing-returns curve.</p>
+    <div class="mini" id="forecastCards"></div>
+    <div id="forecastNote"></div>
+    <h2 style="margin-top:18px">Ranked Next Actions (modelled)</h2>
+    <p class="psub">Each action is priced with the same elasticity model as the simulator — compare marginal return, not average ROAS.</p>
+    <div id="actionList"></div>
+  </section>
+
+  <section class="panel" id="simulator"><h2>Budget Simulator</h2>
+    <p class="psub">Drag a channel's budget change. Output follows diminishing returns — projected qualified / deals / revenue scale by (new ÷ old spend)<sup>0.85</sup>, so doubling spend never doubles results. Base: ₹30.19L spend, 606 qualified, 143 deals, ₹1.74Cr revenue, 5.76x ROAS.</p>
+    <div class="toolbar">
+      <button class="btn" id="presetShift">Preset: move 20% of Social → Webinars</button>
+      <button class="btn" id="presetGrow">Preset: +20% every channel</button>
+      <button class="btn" id="presetCut">Preset: −30% Social &amp; Partners</button>
+      <button class="btn" id="presetReset">Reset</button>
+    </div>
+    <div id="sliders"></div>
+    <div class="mini" id="simCards"></div>
+    <div class="tablewrap"><table aria-label="Simulator projection by channel">
+      <thead><tr><th>Channel</th><th>Change</th><th>Projected spend</th><th>Qualified</th><th>Deals</th><th>Projected revenue</th><th>Projected ROAS</th></tr></thead>
+      <tbody id="simBody"></tbody></table></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel" id="anomalies"><h2>Anomaly Detection</h2>
+      <p class="psub" id="anomalySub"></p><div id="anomalyList"></div></div>
+    <div class="panel"><h2>How to Read Anomalies</h2><p class="psub">A flag means “investigate”, not “error”.</p>
+      <div class="insight"><div class="ico">₹</div><div><b>Spend spike</b> — budget was pushed hard that month; check whether pipeline followed.</div></div>
+      <div class="insight"><div class="ico">!</div><div><b>Cost/qualified spike</b> — lead quality or auction prices worsened; check targeting.</div></div>
+      <div class="insight"><div class="ico">↗</div><div><b>ROAS spike</b> — a few large deals can swing a small month; verify before scaling.</div></div>
+      <div class="insight"><div class="ico">◎</div><div><b>Method</b> — each channel-month is compared with that channel's own median across 6 months; ±75% or more is flagged. Median, not mean, so one wild month cannot hide itself.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="drilldown"><h2>Channel Drilldown</h2>
+    <p class="psub">Pick a channel — or click any channel bar / table row above.</p>
+    <div class="toolbar"><select id="drillSelect" aria-label="Select channel to drill down"></select><span class="chip" id="drillShare"></span></div>
+    <div class="mini" id="drillCards"></div>
+    <div class="trend" id="drillTrend" aria-label="Selected channel monthly ROAS"></div>
+    <div class="legend"><span><span class="dot" style="background:#34d399"></span>Monthly ROAS (bar height vs channel best month)</span></div>
+    <div id="drillInsights"></div>
+    <div class="tablewrap" style="margin-top:14px"><table aria-label="Selected channel by month">
+      <thead><tr><th>Month</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>Cost / Qualified</th><th>ROAS</th></tr></thead>
+      <tbody id="drillBody"></tbody></table></div>
   </section>
 
   <div class="toolbar" id="table">
     <span class="chip"><b id="count">5</b> channels shown</span>
-    <span class="chip">143 deals won</span><span class="chip">Qualified rate <b>33%</b></span>
+    <span class="chip">143 deals won</span><span class="chip">Qualified rate <b>33.0%</b></span><span class="chip">Close rate <b>23.6%</b></span><button class="btn" id="exportCsv">Download channel CSV</button>
   </div>
   <div class="tablewrap"><table aria-label="Channel performance">
     <thead><tr><th>Channel</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>Cost / Qualified</th><th>ROAS</th></tr></thead>
     <tbody id="tbody"></tbody>
   </table></div>
 
-  <section class="panel" id="method" style="margin-top:16px"><h2>Method</h2>
-    <p class="psub" style="margin:0">Python (standard library only) aggregates <code>fictional_marketing_spend.csv</code> by channel: cost per qualified lead = spend ÷ qualified leads; ROAS = revenue ÷ spend. Run <code>python3 analysis.py</code> to reproduce every number on this page. Caveats: last-touch style attribution, Organic cost is modelled, and all figures are fictional demonstration data — not business results.</p>
+  <section class="panel" id="method"><h2>Method &amp; Assumptions</h2>
+    <p class="psub" style="margin:0">Every number on this page is computed in the browser from the same 30 fictional channel-month rows that <code>python3 analysis.py</code> generates (seed 27) and verifies with assertions — totals, cohort sums, 12 anomaly flags and the simulator example must match or the script fails. Formulas: cost/qualified = spend ÷ qualified; ROAS = revenue ÷ spend; CAC = spend ÷ deals; LTV (3-yr) = avg contract × 70% margin × (1 + r + r²) with fictional retention r per channel; payback = CAC ÷ (avg contract × 70% ÷ 12) months; simulator scale = (new ÷ old spend)<sup>0.85</sup>; anomaly = ≥75% deviation from the channel's own 6-month median; close-rate intervals are 95% Wilson; forecast is ordinary least squares on 6 cohorts with R² shown, and is explicitly not budget-grade at this sample size. Caveats: last-touch style attribution, Organic cost is modelled as content/tooling, retention and margin are stated assumptions, and all figures are fictional demonstration data — not business results.</p>
   </section>
   <footer class="footer">Marketing Spend / Finance Dashboard — a clean-room portfolio project by Surya Kushal Ganti. Fictional demo data only.</footer>
 </main></div>
 <script>
-const DATA=[
-{name:"Webinars",spend:996427,leads:655,q:196,deals:53,rev:7501022,cpq:5084,roas:7.53,color:"#34d399"},
-{name:"Search Ads",spend:704391,leads:391,q:152,deals:40,rev:4033750,cpq:4634,roas:5.73,color:"#38bdf8"},
-{name:"Partners",spend:784747,leads:457,q:138,deals:29,rev:3656036,cpq:5687,roas:4.66,color:"#8b5cf6"},
-{name:"Organic",spend:60101,leads:49,q:18,deals:2,rev:276141,cpq:3339,roas:4.59,color:"#fbbf24"},
-{name:"Social Ads",spend:473274,leads:285,q:102,deals:19,rev:1921874,cpq:4640,roas:4.06,color:"#fb7185"}];
-const fmt=n=>n.toLocaleString("en-IN");
+const ROWS=[{"month":"2026-07","channel":"Search Ads","spend_inr":209999,"leads":111,"qualified_leads":51,"deals_won":17,"revenue_inr":1457614},{"month":"2026-07","channel":"Social Ads","spend_inr":59385,"leads":57,"qualified_leads":18,"deals_won":4,"revenue_inr":372596},{"month":"2026-07","channel":"Webinars","spend_inr":137615,"leads":53,"qualified_leads":19,"deals_won":3,"revenue_inr":274302},{"month":"2026-07","channel":"Partners","spend_inr":168757,"leads":65,"qualified_leads":17,"deals_won":5,"revenue_inr":675520},{"month":"2026-07","channel":"Organic","spend_inr":15718,"leads":14,"qualified_leads":6,"deals_won":1,"revenue_inr":114775},{"month":"2026-08","channel":"Search Ads","spend_inr":53818,"leads":23,"qualified_leads":8,"deals_won":1,"revenue_inr":170758},{"month":"2026-08","channel":"Social Ads","spend_inr":208492,"leads":110,"qualified_leads":35,"deals_won":9,"revenue_inr":938520},{"month":"2026-08","channel":"Webinars","spend_inr":199913,"leads":89,"qualified_leads":28,"deals_won":8,"revenue_inr":627816},{"month":"2026-08","channel":"Partners","spend_inr":65883,"leads":38,"qualified_leads":18,"deals_won":5,"revenue_inr":821550},{"month":"2026-08","channel":"Organic","spend_inr":5615,"leads":5,"qualified_leads":2,"deals_won":0,"revenue_inr":0},{"month":"2026-09","channel":"Search Ads","spend_inr":79745,"leads":55,"qualified_leads":22,"deals_won":2,"revenue_inr":290474},{"month":"2026-09","channel":"Social Ads","spend_inr":43944,"leads":24,"qualified_leads":11,"deals_won":2,"revenue_inr":270490},{"month":"2026-09","channel":"Webinars","spend_inr":190644,"leads":108,"qualified_leads":29,"deals_won":10,"revenue_inr":1743510},{"month":"2026-09","channel":"Partners","spend_inr":162582,"leads":100,"qualified_leads":25,"deals_won":3,"revenue_inr":284358},{"month":"2026-09","channel":"Organic","spend_inr":7911,"leads":5,"qualified_leads":1,"deals_won":0,"revenue_inr":0},{"month":"2026-10","channel":"Search Ads","spend_inr":105337,"leads":84,"qualified_leads":26,"deals_won":7,"revenue_inr":929866},{"month":"2026-10","channel":"Social Ads","spend_inr":63972,"leads":40,"qualified_leads":14,"deals_won":1,"revenue_inr":105054},{"month":"2026-10","channel":"Webinars","spend_inr":206712,"leads":182,"qualified_leads":61,"deals_won":18,"revenue_inr":2720502},{"month":"2026-10","channel":"Partners","spend_inr":61600,"leads":40,"qualified_leads":15,"deals_won":2,"revenue_inr":150762},{"month":"2026-10","channel":"Organic","spend_inr":14598,"leads":15,"qualified_leads":7,"deals_won":1,"revenue_inr":161366},{"month":"2026-11","channel":"Search Ads","spend_inr":165209,"leads":81,"qualified_leads":33,"deals_won":11,"revenue_inr":834350},{"month":"2026-11","channel":"Social Ads","spend_inr":41019,"leads":19,"qualified_leads":5,"deals_won":1,"revenue_inr":98818},{"month":"2026-11","channel":"Webinars","spend_inr":201008,"leads":183,"qualified_leads":47,"deals_won":10,"revenue_inr":1577780},{"month":"2026-11","channel":"Partners","spend_inr":160742,"leads":66,"qualified_leads":16,"deals_won":5,"revenue_inr":853105},{"month":"2026-11","channel":"Organic","spend_inr":10762,"leads":5,"qualified_leads":1,"deals_won":0,"revenue_inr":0},{"month":"2026-12","channel":"Search Ads","spend_inr":90283,"leads":37,"qualified_leads":12,"deals_won":2,"revenue_inr":350688},{"month":"2026-12","channel":"Social Ads","spend_inr":56462,"leads":35,"qualified_leads":19,"deals_won":2,"revenue_inr":136396},{"month":"2026-12","channel":"Webinars","spend_inr":60535,"leads":40,"qualified_leads":12,"deals_won":4,"revenue_inr":557112},{"month":"2026-12","channel":"Partners","spend_inr":165183,"leads":148,"qualified_leads":47,"deals_won":9,"revenue_inr":870741},{"month":"2026-12","channel":"Organic","spend_inr":5497,"leads":5,"qualified_leads":1,"deals_won":0,"revenue_inr":0}];
+const COLORS={"Webinars":"#34d399","Search Ads":"#38bdf8","Partners":"#8b5cf6","Organic":"#fbbf24","Social Ads":"#fb7185"};
+const RETENTION={"Webinars":0.86,"Search Ads":0.82,"Partners":0.80,"Organic":0.84,"Social Ads":0.74};
+const MARGIN=0.70, ELASTICITY=0.85;
+const fmt=n=>Math.round(n).toLocaleString("en-IN");
+const inr=n=>"₹"+fmt(n);
+const pct=(a,b)=>b?(a/b*100).toFixed(1)+"%":"—";
+function rollup(key){
+  const out={};
+  for(const r of ROWS){
+    const k=r[key];
+    out[k]=out[k]||{name:k,spend:0,leads:0,q:0,deals:0,rev:0};
+    out[k].spend+=r.spend_inr; out[k].leads+=r.leads; out[k].q+=r.qualified_leads;
+    out[k].deals+=r.deals_won; out[k].rev+=r.revenue_inr;
+  }
+  return out;
+}
+const byChannel=rollup("channel"), byMonth=rollup("month");
+const CHANNELS=Object.values(byChannel).map(c=>{
+  const cac=c.spend/c.deals, acv=c.rev/c.deals, r=RETENTION[c.name];
+  const ltv=acv*MARGIN*(1+r+r*r);
+  return {...c,color:COLORS[c.name],cpq:c.spend/c.q,roas:c.rev/c.spend,
+    qualRate:c.q/c.leads,closeRate:c.deals/c.q,cac,acv,ltv,
+    ratio:ltv/cac,payback:cac/(acv*MARGIN/12),retention:r};
+}).sort((a,b)=>b.roas-a.roas);
+const MONTHS=Object.keys(byMonth).sort().map(m=>({...byMonth[m],name:m,roas:byMonth[m].rev/byMonth[m].spend,cac:byMonth[m].spend/byMonth[m].deals}));
+const TOTAL=CHANNELS.reduce((t,c)=>({spend:t.spend+c.spend,leads:t.leads+c.leads,q:t.q+c.q,deals:t.deals+c.deals,rev:t.rev+c.rev}),{spend:0,leads:0,q:0,deals:0,rev:0});
 const band=r=>r>=5?"high":r>=4.5?"mid":"low";
 const badge=r=>r>=5?'<span class="badge green">'+r.toFixed(2)+'x</span>':r>=4.5?'<span class="badge blue">'+r.toFixed(2)+'x</span>':'<span class="badge amber">'+r.toFixed(2)+'x</span>';
-function render(){
-  const q=document.getElementById("q").value.toLowerCase(), b=document.getElementById("band").value;
-  const rows=DATA.filter(d=>d.name.toLowerCase().includes(q)&&(!b||band(d.roas)===b));
-  document.getElementById("count").textContent=rows.length;
-  document.getElementById("bars").innerHTML=rows.map(d=>
-    '<div class="row"><div>'+d.name+'</div><div class="track"><div class="fill" style="width:'+(d.roas/7.53*100)+'%;background:'+d.color+'"></div></div><div class="val">'+d.roas.toFixed(2)+'x <span>ROAS</span></div></div>').join("")||'<p class="sub">No channels match the filter.</p>';
-  document.getElementById("tbody").innerHTML=rows.map(d=>
-    "<tr><td><b>"+d.name+"</b></td><td>"+fmt(d.spend)+"</td><td>"+fmt(d.leads)+"</td><td>"+fmt(d.q)+"</td><td>"+d.deals+"</td><td>"+fmt(d.rev)+"</td><td>₹"+fmt(d.cpq)+"</td><td>"+badge(d.roas)+"</td></tr>").join("")||'<tr><td colspan="8">No channels match the filter.</td></tr>';
+const $=id=>document.getElementById(id);
+function wilson(success,n){if(!n)return "—";const z=1.96,p=success/n,d=1+z*z/n;
+  const c=(p+z*z/(2*n))/d,h=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;
+  return Math.round((c-h)*100)+"%–"+Math.round((c+h)*100)+"%";}
+let selected="Webinars";
+
+function renderFiltered(){
+  const q=$("q").value.toLowerCase(), b=$("band").value;
+  const rows=CHANNELS.filter(d=>d.name.toLowerCase().includes(q)&&(!b||band(d.roas)===b));
+  $("count").textContent=rows.length;
+  $("bars").innerHTML=rows.map(d=>
+    '<button class="row" data-channel="'+d.name+'"><span>'+d.name+'</span><span class="track"><span class="fill" style="display:block;width:'+(d.roas/7.53*100)+'%;background:'+d.color+'"></span></span><span class="val">'+d.roas.toFixed(2)+'x <span>ROAS</span></span></button>').join("")||'<p class="sub">No channels match the filter.</p>';
+  $("tbody").innerHTML=rows.map(d=>
+    '<tr class="clickable'+(d.name===selected?" selected":"")+'" data-channel="'+d.name+'"><td><b>'+d.name+'</b></td><td>'+fmt(d.spend)+'</td><td>'+fmt(d.leads)+'</td><td>'+fmt(d.q)+'</td><td>'+d.deals+'</td><td>'+fmt(d.rev)+'</td><td>'+inr(d.cpq)+'</td><td>'+badge(d.roas)+'</td></tr>').join("")||'<tr><td colspan="8">No channels match the filter.</td></tr>';
+  document.querySelectorAll("[data-channel]").forEach(el=>el.addEventListener("click",()=>selectChannel(el.dataset.channel,true)));
 }
-document.getElementById("q").addEventListener("input",render);
-document.getElementById("band").addEventListener("change",render);
-document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("sidebar").classList.toggle("open"));
-render();
+
+function renderFunnel(){
+  const stages=[
+    {label:"Leads",value:TOTAL.leads,color:"#38bdf8",width:100},
+    {label:"Qualified leads",value:TOTAL.q,color:"#8b5cf6",width:TOTAL.q/TOTAL.leads*100},
+    {label:"Deals won",value:TOTAL.deals,color:"#34d399",width:Math.max(TOTAL.deals/TOTAL.leads*100,9)}];
+  const convs=["▼ "+pct(TOTAL.q,TOTAL.leads)+" qualify — "+fmt(TOTAL.leads-TOTAL.q)+" leads drop out",
+               "▼ "+pct(TOTAL.deals,TOTAL.q)+" close — "+fmt(TOTAL.q-TOTAL.deals)+" qualified leads do not convert"];
+  $("funnelStages").innerHTML=stages.map((s,i)=>
+    (i?'<div class="conv">'+convs[i-1]+'</div>':"")+
+    '<div class="stage"><div>'+s.label+'</div><div class="stagebar" style="width:'+s.width+'%;background:'+s.color+'">'+fmt(s.value)+'</div><div class="val">'+pct(s.value,TOTAL.leads)+' <span>of leads</span></div></div>').join("");
+  $("funnelBody").innerHTML=CHANNELS.map(d=>
+    "<tr><td><b>"+d.name+"</b></td><td>"+fmt(d.leads)+"</td><td>"+fmt(d.q)+"</td><td>"+d.deals+"</td><td>"+pct(d.deals,d.q)+"</td><td>"+wilson(d.deals,d.q)+"</td><td>"+pct(d.deals,d.leads)+"</td><td>"+inr(d.cpq)+"</td></tr>").join("");
+}
+
+let marginAssump=MARGIN, retentionShift=0;
+function unitAt(d){
+  const r=Math.min(0.97,Math.max(0.05,d.retention+retentionShift));
+  const ltv=d.acv*marginAssump*(1+r+r*r);
+  return {...d,retention:r,ltv,ratio:ltv/d.cac,payback:d.cac/(d.acv*marginAssump/12)};}
+function renderUnit(){
+  const units=CHANNELS.map(unitAt).sort((a,b)=>b.ratio-a.ratio);
+  const maxRatio=Math.max(...units.map(d=>d.ratio));
+  $("ltvBars").innerHTML=units.map(d=>
+    '<div class="row"><div>'+d.name+'</div><div class="track"><div class="fill" style="width:'+(d.ratio/maxRatio*100)+'%;background:'+d.color+'"></div></div><div class="val">'+d.ratio.toFixed(2)+'x <span>LTV:CAC</span></div></div>').join("");
+  const verdict=d=>d.ratio>=9?'<span class="badge green">Scale</span>':d.ratio>=7.5?'<span class="badge blue">Healthy</span>':'<span class="badge amber">Watch</span>';
+  $("unitBody").innerHTML=units.map(d=>
+    "<tr><td><b>"+d.name+"</b></td><td>"+inr(d.cac)+"</td><td>"+inr(d.acv)+"</td><td>"+inr(d.ltv)+"</td><td><b>"+d.ratio.toFixed(2)+"x</b></td><td>"+d.payback.toFixed(1)+" mo</td><td>"+Math.round(d.retention*100)+"%</td><td>"+verdict(d)+"</td></tr>").join("");
+}
+$("marginSlider").addEventListener("input",e=>{marginAssump=+e.target.value/100;$("marginVal").textContent=e.target.value+"%";renderUnit();});
+$("retSlider").addEventListener("input",e=>{retentionShift=+e.target.value/100;$("retVal").textContent=(+e.target.value>0?"+":"")+e.target.value+" pp";renderUnit();});
+
+function renderCohorts(){
+  const maxSpend=Math.max(...MONTHS.map(m=>m.spend)), maxRev=Math.max(...MONTHS.map(m=>m.rev));
+  $("cohortTrend").innerHTML=MONTHS.map(m=>
+    '<div class="tcol"><div class="tbars"><div class="tbar" title="Spend '+inr(m.spend)+'" style="height:'+(m.spend/maxSpend*130)+'px;background:#38bdf8"></div><div class="tbar" title="Revenue '+inr(m.rev)+'" style="height:'+(m.rev/maxRev*130)+'px;background:#34d399"></div></div><div>'+m.name.slice(5)+"/"+m.name.slice(2,4)+"</div></div>").join("");
+  const heat=(v,good,mid,lowerBetter)=>{
+    const ok=lowerBetter?v<=good:v>=good, okMid=lowerBetter?v<=mid:v>=mid;
+    return ok?"heat-good":okMid?"heat-mid":"heat-bad";};
+  $("cohortBody").innerHTML=MONTHS.map(m=>
+    "<tr><td><b>"+m.name+"</b></td><td>"+fmt(m.spend)+"</td><td>"+fmt(m.leads)+"</td><td>"+fmt(m.q)+"</td><td>"+m.deals+"</td><td>"+fmt(m.rev)+'</td><td class="'+heat(m.roas,5.5,5,false)+'">'+m.roas.toFixed(2)+'x</td><td class="'+heat(m.cac,20000,24000,true)+'">'+inr(m.cac)+"</td><td>"+pct(m.q,m.leads)+"</td><td>"+pct(m.deals,m.q)+"</td></tr>").join("");
+}
+
+const simState={}; CHANNELS.forEach(d=>simState[d.name]=0);
+function renderSimulator(){
+  $("sliders").innerHTML=CHANNELS.map(d=>
+    '<div class="sliderrow"><label for="sim-'+d.name+'">'+d.name+'</label><input type="range" id="sim-'+d.name+'" min="-50" max="100" step="0.5" value="'+simState[d.name]+'" aria-label="'+d.name+' budget change percent"><div class="val">'+(simState[d.name]>0?"+":"")+(Math.round(simState[d.name]*10)/10)+'%</div></div>').join("");
+  CHANNELS.forEach(d=>$("sim-"+d.name).addEventListener("input",e=>{simState[d.name]=+e.target.value;renderSimulator();}));
+  let spend=0,q=0,deals=0,rev=0;
+  const rows=CHANNELS.map(d=>{
+    const change=simState[d.name]/100, newSpend=d.spend*(1+change);
+    const scale=Math.pow(1+change,ELASTICITY);
+    const p={name:d.name,change,spend:newSpend,q:d.q*scale,deals:d.deals*scale,rev:d.rev*scale};
+    spend+=p.spend;q+=p.q;deals+=p.deals;rev+=p.rev;return p;});
+  const delta=(v,base,format)=>{
+    const diff=v-base, cls=diff>=0?"delta-up":"delta-down", sign=diff>=0?"+":"−";
+    return '<span class="'+cls+'">'+sign+format(Math.abs(diff))+"</span> vs base";};
+  $("simCards").innerHTML=
+    '<div class="card" style="--a:#38bdf8"><div class="label">Projected spend</div><div class="value">'+inr(spend)+'</div><div class="sub">'+delta(spend,TOTAL.spend,inr)+'</div></div>'+
+    '<div class="card" style="--a:#34d399"><div class="label">Projected revenue</div><div class="value">'+inr(rev)+'</div><div class="sub">'+delta(rev,TOTAL.rev,inr)+'</div></div>'+
+    '<div class="card" style="--a:#fbbf24"><div class="label">Projected ROAS</div><div class="value">'+(rev/spend).toFixed(2)+'x</div><div class="sub">'+delta(rev/spend,TOTAL.rev/TOTAL.spend,v=>v.toFixed(2)+"x")+'</div></div>';
+  $("simBody").innerHTML=rows.map(p=>
+    "<tr><td><b>"+p.name+"</b></td><td>"+(p.change>0?"+":"")+Math.round(p.change*100)+"%</td><td>"+fmt(p.spend)+"</td><td>"+Math.round(p.q)+"</td><td>"+p.deals.toFixed(1)+"</td><td>"+fmt(p.rev)+"</td><td>"+badge(p.rev/p.spend)+"</td></tr>").join("")+
+    '<tr><td><b>Total</b></td><td></td><td><b>'+fmt(spend)+'</b></td><td><b>'+Math.round(q)+'</b> <span class="sub">(base '+TOTAL.q+')</span></td><td><b>'+deals.toFixed(1)+'</b> <span class="sub">(base '+TOTAL.deals+')</span></td><td><b>'+fmt(rev)+'</b></td><td>'+badge(rev/spend)+"</td></tr>";
+}
+function setSim(values){CHANNELS.forEach(d=>simState[d.name]=values[d.name]||0);renderSimulator();}
+$("presetReset").addEventListener("click",()=>setSim({}));
+$("presetGrow").addEventListener("click",()=>setSim(Object.fromEntries(CHANNELS.map(d=>[d.name,20]))));
+$("presetCut").addEventListener("click",()=>setSim({"Social Ads":-30,"Partners":-30}));
+$("presetShift").addEventListener("click",()=>{
+  const social=CHANNELS.find(d=>d.name==="Social Ads"), web=CHANNELS.find(d=>d.name==="Webinars");
+  const move=social.spend*0.20;
+  setSim({"Social Ads":-20,"Webinars":move/web.spend*100});});
+
+function median(values){const s=[...values].sort((a,b)=>a-b);return (s[2]+s[3])/2;}
+function renderAnomalies(){
+  const metricFns={"spend":r=>r.spend_inr,"cost/qualified":r=>r.spend_inr/Math.max(r.qualified_leads,1),"ROAS":r=>r.revenue_inr/r.spend_inr};
+  const flags=[];
+  for(const name of Object.keys(byChannel)){
+    const chanRows=ROWS.filter(r=>r.channel===name);
+    for(const [metric,fn] of Object.entries(metricFns)){
+      const med=median(chanRows.map(fn));
+      for(const r of chanRows){
+        const value=fn(r), deviation=med?(value-med)/med:0;
+        if(Math.abs(deviation)>=0.75)flags.push({month:r.month,channel:name,metric,value,median:med,deviation});
+      }
+    }
+  }
+  flags.sort((a,b)=>Math.abs(b.deviation)-Math.abs(a.deviation));
+  $("anomalySub").textContent=flags.length+" flags across 30 channel-months (≥75% from the channel's own median), worst first. Same algorithm and count as analysis.py.";
+  const read=f=>{
+    if(f.metric==="ROAS")return f.deviation>0?"Unusually strong return — verify deal size before scaling.":"Return collapsed versus its own norm — investigate that month.";
+    if(f.metric==="cost/qualified")return "Qualified leads cost far more than usual — quality or auction-price problem.";
+    return "Spend pushed far above its usual month — check whether pipeline followed.";};
+  $("anomalyList").innerHTML=flags.map(f=>{
+    const fmtVal=v=>f.metric==="ROAS"?v.toFixed(2)+"x":inr(v);
+    const cls=Math.abs(f.deviation)>=1.5?"rose":Math.abs(f.deviation)>=1?"amber":"blue";
+    return '<div class="anomaly"><span class="badge '+cls+'">'+(f.deviation>0?"+":"")+Math.round(f.deviation*100)+'%</span><div><b>'+f.month+" · "+f.channel+" · "+f.metric+"</b><br>"+fmtVal(f.value)+" vs channel median "+fmtVal(f.median)+". "+read(f)+"</div></div>";}).join("");
+}
+
+function selectChannel(name,scroll){
+  selected=name; $("drillSelect").value=name;
+  const d=CHANNELS.find(c=>c.name===name);
+  $("drillShare").innerHTML="<b>"+pct(d.spend,TOTAL.spend)+"</b> of spend · <b>"+pct(d.rev,TOTAL.rev)+"</b> of revenue";
+  $("drillCards").innerHTML=
+    '<div class="card" style="--a:'+d.color+'"><div class="label">ROAS / CAC</div><div class="value">'+d.roas.toFixed(2)+'x</div><div class="sub">CAC '+inr(d.cac)+' · cost/qualified '+inr(d.cpq)+'</div></div>'+
+    '<div class="card" style="--a:#34d399"><div class="label">LTV:CAC / Payback</div><div class="value">'+d.ratio.toFixed(2)+'x</div><div class="sub">LTV '+inr(d.ltv)+' · payback '+d.payback.toFixed(1)+' mo</div></div>'+
+    '<div class="card" style="--a:#fbbf24"><div class="label">Funnel</div><div class="value">'+pct(d.deals,d.leads)+'</div><div class="sub">'+fmt(d.leads)+' leads → '+fmt(d.q)+' qualified ('+pct(d.q,d.leads)+') → '+d.deals+' deals ('+pct(d.deals,d.q)+' close)</div></div>';
+  const months=ROWS.filter(r=>r.channel===name).map(r=>({...r,roas:r.revenue_inr/r.spend_inr,cpq:r.spend_inr/Math.max(r.qualified_leads,1)}));
+  const best=[...months].sort((a,b)=>b.roas-a.roas)[0], worst=[...months].sort((a,b)=>a.roas-b.roas)[0];
+  const rec=d.ratio>=9?"Scale carefully — unit economics support more budget; use the simulator to size the increase.":
+            d.ratio>=7.5?"Healthy — hold or grow selectively; watch CAC trend month to month.":
+            "Watch — weakest unit economics; fix qualification/retention before adding budget.";
+  $("drillInsights").innerHTML=
+    '<div class="insight"><div class="ico">↗</div><div><b>Best month '+best.month+':</b> '+best.roas.toFixed(2)+'x ROAS on '+inr(best.spend_inr)+' spend. <b>Worst month '+worst.month+':</b> '+worst.roas.toFixed(2)+'x ROAS on '+inr(worst.spend_inr)+' spend.</div></div>'+
+    '<div class="insight"><div class="ico">◎</div><div><b>Recommendation:</b> '+rec+'</div></div>';
+  const maxRoas=Math.max(...months.map(r=>r.roas),0.01);
+  $("drillTrend").innerHTML=months.map(r=>
+    '<div class="tcol"><div class="tbars"><div class="tbar" title="'+r.month+" ROAS "+r.roas.toFixed(2)+'x" style="height:'+(r.roas/maxRoas*130)+'px;background:'+d.color+'"></div></div><div>'+r.roas.toFixed(1)+'x</div><div>'+r.month.slice(5)+"/"+r.month.slice(2,4)+"</div></div>").join("");
+  $("drillBody").innerHTML=months.map(r=>
+    "<tr><td><b>"+r.month+"</b></td><td>"+fmt(r.spend_inr)+"</td><td>"+r.leads+"</td><td>"+r.qualified_leads+"</td><td>"+r.deals_won+"</td><td>"+fmt(r.revenue_inr)+"</td><td>"+inr(r.cpq)+"</td><td>"+badge(r.roas)+"</td></tr>").join("");
+  renderFiltered();
+  if(scroll)$("drilldown").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("drillSelect").innerHTML=CHANNELS.map(d=>'<option value="'+d.name+'">'+d.name+"</option>").join("");
+$("drillSelect").addEventListener("change",e=>selectChannel(e.target.value,false));
+$("exportCsv").addEventListener("click",()=>{
+  const head="channel,spend_inr,leads,qualified,deals,revenue_inr,cost_per_qualified,roas,cac,ltv_3yr,ltv_cac,payback_months";
+  const lines=CHANNELS.map(d=>[d.name,d.spend,d.leads,d.q,d.deals,d.rev,Math.round(d.cpq),d.roas.toFixed(2),Math.round(d.cac),Math.round(d.ltv),d.ratio.toFixed(2),d.payback.toFixed(1)].join(","));
+  const blob=new Blob([head+"\n"+lines.join("\n")+"\n"],{type:"text/csv"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="fictional_channel_unit_economics.csv";a.click();URL.revokeObjectURL(a.href);});
+$("q").addEventListener("input",renderFiltered);
+$("band").addEventListener("change",renderFiltered);
+$("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{
+  document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));
+  a.classList.add("active");$("sidebar").classList.remove("open");}));
+function regress(ys){
+  const xs=ys.map((_,i)=>i),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
+  const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0);
+  const intercept=my-slope*mx;
+  const ssRes=ys.reduce((s,y,i)=>s+(y-(intercept+slope*i))**2,0);
+  const ssTot=ys.reduce((s,y)=>s+(y-my)**2,0);
+  return {slope,next:intercept+slope*ys.length,r2:ssTot?1-ssRes/ssTot:0};}
+function renderForecast(){
+  const spend=regress(MONTHS.map(m=>m.spend)),qual=regress(MONTHS.map(m=>m.q)),
+        deals=regress(MONTHS.map(m=>m.deals)),rev=regress(MONTHS.map(m=>m.rev));
+  const card=(label,value,sub,color)=>'<div class="card" style="--a:'+color+'"><div class="label">'+label+'</div><div class="value">'+value+'</div><div class="sub">'+sub+'</div></div>';
+  $("forecastCards").innerHTML=
+    card("Next-month spend trend",inr(spend.next),"slope "+inr(spend.slope)+"/mo · R² "+spend.r2.toFixed(2),"#38bdf8")+
+    card("Next-month qualified",Math.round(qual.next)+" leads","slope "+qual.slope.toFixed(1)+"/mo · R² "+qual.r2.toFixed(2),"#8b5cf6")+
+    card("Next-month revenue trend",inr(rev.next),"slope "+inr(rev.slope)+"/mo · R² "+rev.r2.toFixed(2)+" · deals ~"+deals.next.toFixed(1),"#34d399");
+  $("forecastNote").innerHTML='<div class="insight"><div class="ico">!</div><div><b>Do not budget on this forecast.</b><br>Revenue R² is '+rev.r2.toFixed(2)+' and qualified-lead R² is '+qual.r2.toFixed(2)+' — month-to-month swings (Oct spike, Dec dip) dominate any trend. The honest senior read: pipeline is volatile, so plan on cohort quality and unit economics, and collect more months before forecasting.</div></div>';
+  const impact=(name,change)=>{
+    const d=CHANNELS.find(c=>c.name===name),scale=Math.pow(1+change,ELASTICITY);
+    return {dSpend:d.spend*change,dRev:d.rev*(scale-1),dDeals:d.deals*(scale-1)};};
+  const shiftAmt=CHANNELS.find(c=>c.name==="Social Ads").spend*0.20;
+  const shiftIn=impact("Webinars",shiftAmt/CHANNELS.find(c=>c.name==="Webinars").spend);
+  const shiftOut=impact("Social Ads",-0.20);
+  const actions=[
+    {title:"1 · Move 20% of Social Ads budget ("+inr(shiftAmt)+") to Webinars — budget-neutral",
+     body:"Modelled revenue "+inr(TOTAL.rev+shiftIn.dRev+shiftOut.dRev)+" vs "+inr(TOTAL.rev)+" base (+"+inr(shiftIn.dRev+shiftOut.dRev)+"), deals "+(TOTAL.deals+shiftIn.dDeals+shiftOut.dDeals).toFixed(1)+" vs "+TOTAL.deals+". Try it in the simulator preset."},
+    {title:"2 · Scale Webinars +20% ("+inr(impact("Webinars",0.2).dSpend)+" more)",
+     body:"Marginal ROAS "+(impact("Webinars",0.2).dRev/impact("Webinars",0.2).dSpend).toFixed(2)+"x after diminishing returns — still above every other channel's average. Watch CAC as spend rises."},
+    {title:"3 · Scale Search Ads +20% ("+inr(impact("Search Ads",0.2).dSpend)+" more)",
+     body:"Marginal ROAS "+(impact("Search Ads",0.2).dRev/impact("Search Ads",0.2).dSpend).toFixed(2)+"x, lowest CAC and best qualification rate — the safer scaler if Webinars capacity is capped."},
+    {title:"4 · Fix or cut Social Ads before adding budget",
+     body:"Weakest LTV:CAC (6.50x), slowest payback (4.2 mo), Nov cost/qualified spiked +92% vs its median. Reallocate first, re-test creative/audience second."}];
+  $("actionList").innerHTML=actions.map(a=>'<div class="insight"><div class="ico">◎</div><div><b>'+a.title+'</b><br>'+a.body+'</div></div>').join("");
+}
+renderFunnel();renderUnit();renderForecast();renderCohorts();renderSimulator();renderAnomalies();selectChannel("Webinars",false);
 </script></body></html>

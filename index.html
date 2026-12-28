@@ -152,6 +152,18 @@ input[type=range]{width:100%;accent-color:#2f7fb8;padding:0;background:transpare
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;opacity:.88;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border-radius:6px;padding:1px 5px}
+/* Method page — detailed, structured, not one dense paragraph */
+.method-table table{min-width:0}
+.method-table td{white-space:normal;vertical-align:top;line-height:1.55}
+.method-table td:first-child{font-weight:700;color:#fff;white-space:nowrap}
+.method-table code{white-space:normal}
+.method-list{margin:0;padding:0;list-style:none}
+.method-list li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke-soft);font-size:13.5px;line-height:1.55;color:#e6eefb}
+.method-list li:last-child{border:none;padding-bottom:0}
+.method-list b{color:#fff}
+.method-num{width:26px;height:26px;flex:0 0 26px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:750;color:#8fc3e8;background:rgba(70,130,195,.14);border:1px solid rgba(110,165,220,.28)}
+.method-note{margin:14px 0 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.07);font-size:13.5px;line-height:1.6;color:#fde68a}
+.method-note b{color:#fff}
 @media(max-width:1180px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}}
 @media(max-width:860px){
   .sidebar,.sidebar.collapsed{position:fixed;left:0;width:min(282px,86vw);flex-basis:auto;padding:22px 16px;
@@ -172,6 +184,16 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   .card,.panel{background:#0a1830}.sidebar,.topbar{background:#071426}.tablewrap{background:#040d1c}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .card,.panel{background:#0b1a34}.sidebar,.topbar{background:#08162c}.tablewrap{background:#040d1c}}
+
+/* Slim pinned header (Google app-bar style): flush top:0, never drifts with scroll */
+.main{padding-top:0}
+.topbar{position:sticky;top:0;z-index:40;min-height:60px;margin:0 -30px 20px;padding:8px 30px;flex-wrap:nowrap;
+  border:none;border-bottom:1px solid var(--stroke);border-radius:0;
+  background:linear-gradient(140deg,rgba(13,28,58,.94),rgba(4,11,26,.92));box-shadow:none}
+.topbar h1{font-size:20px;line-height:1.2;white-space:nowrap}
+.topbar p{display:none}
+.topbar input,.topbar select{padding:7px 14px;border-radius:999px}
+@media(max-width:860px){.main{padding-top:0}.topbar{margin:0 -12px 16px;padding:8px 12px;flex-wrap:wrap}.topbar h1{font-size:18px;white-space:normal}}
 </style></head><body>
 <div class="app">
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -314,7 +336,86 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   </div>
   <div class="page" data-page="method">
   <section class="panel" id="method"><h2>Method &amp; Assumptions</h2>
-    <p class="psub" style="margin:0">Every number on this page is computed in the browser from the same 30 fictional channel-month rows that <code>python3 analysis.py</code> generates (seed 27) and verifies with assertions — totals, cohort sums, 12 anomaly flags and the simulator example must match or the script fails. Formulas: cost/qualified = spend ÷ qualified; ROAS = revenue ÷ spend; CAC = spend ÷ deals; LTV (3-yr) = avg contract × 70% margin × (1 + r + r²) with fictional retention r per channel; payback = CAC ÷ (avg contract × 70% ÷ 12) months; simulator scale = (new ÷ old spend)<sup>0.85</sup>; anomaly = ≥75% deviation from the channel's own 6-month median; close-rate intervals are 95% Wilson; forecast is ordinary least squares on 6 cohorts with R² shown, and is explicitly not budget-grade at this sample size. Caveats: last-touch style attribution, Organic cost is modelled as content/tooling, retention and margin are stated assumptions, and all figures are fictional demonstration data — not business results.</p>
+    <p class="psub">The rules behind every number — stated openly, in detail, so anyone can reproduce this dashboard or challenge it. Nothing here is hidden inside a chart.</p>
+    <div class="mini">
+      <div class="card" style="--a:#38bdf8"><div class="label">The data</div><div class="value">30 rows</div><div class="sub">5 channels × 6 months<br>Jul–Dec 2026 · fictional</div></div>
+      <div class="card" style="--a:#34d399"><div class="label">The source</div><div class="value">Seed 27</div><div class="sub"><code>python3 analysis.py</code> generates<br>the same 30 channel-months</div></div>
+      <div class="card" style="--a:#8b5cf6"><div class="label">The check</div><div class="value">Assertions</div><div class="sub">Totals, cohort sums, 12 anomaly flags<br>and the simulator example must match</div></div>
+    </div>
+    <p class="psub" style="margin:0">Every figure is computed in the browser from those 30 rows. If a total, a cohort sum, an anomaly flag or the simulator example ever stops matching, <code>analysis.py</code> fails — the dashboard cannot quietly drift from its own data.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel"><h2>The Rules — Formulas</h2>
+      <p class="psub">One formula per metric. No blended definitions, no moving goalposts.</p>
+      <div class="tablewrap method-table"><table aria-label="Formulas used in this dashboard">
+        <thead><tr><th>Metric</th><th>Formula</th><th>How to read it</th></tr></thead>
+        <tbody>
+          <tr><td>Cost / Qualified</td><td><code>spend ÷ qualified leads</code></td><td>What one sales-ready lead costs. Lower is better.</td></tr>
+          <tr><td>ROAS</td><td><code>revenue ÷ spend</code></td><td>Revenue returned per rupee spent. Higher is better.</td></tr>
+          <tr><td>CAC</td><td><code>spend ÷ deals won</code></td><td>What one closed deal costs to acquire.</td></tr>
+          <tr><td>Avg contract</td><td><code>revenue ÷ deals won</code></td><td>Average deal size behind LTV and payback.</td></tr>
+          <tr><td>LTV (3-yr)</td><td><code>avg contract × 70% margin × (1 + r + r²)</code></td><td><code>r</code> is the channel's stated retention (right).</td></tr>
+          <tr><td>LTV : CAC</td><td><code>LTV ÷ CAC</code></td><td>Value created per rupee of acquisition cost.</td></tr>
+          <tr><td>Payback</td><td><code>CAC ÷ (avg contract × 70% ÷ 12)</code></td><td>Months of margin needed to repay CAC.</td></tr>
+          <tr><td>Qualification rate</td><td><code>qualified ÷ leads</code></td><td>Share of leads that were actually sales-ready.</td></tr>
+          <tr><td>Close rate</td><td><code>deals ÷ qualified</code></td><td>Shown with a 95% Wilson interval — small samples stay honest.</td></tr>
+          <tr><td>Simulator scale</td><td><code>(new spend ÷ old spend)<sup>0.85</sup></code></td><td>Diminishing returns: doubling spend never doubles results.</td></tr>
+          <tr><td>Anomaly flag</td><td><code>≥75% from the channel's own 6-month median</code></td><td>Median, not mean — one wild month cannot hide itself.</td></tr>
+          <tr><td>Forecast</td><td><code>ordinary least squares on 6 cohorts</code></td><td>R² is always shown. A weak trend is labelled weak.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="panel"><h2>Assumptions — Stated, Not Hidden</h2>
+      <p class="psub">Every judgement call in the model, listed where a reviewer can see it.</p>
+      <ul class="method-list">
+        <li><span class="method-num">1</span><div><b>Gross margin: 70%.</b><br>Applied the same way to every channel in LTV and payback.</div></li>
+        <li><span class="method-num">2</span><div><b>Retention is fictional, per channel.</b><br>Webinars 0.86 · Organic 0.84 · Search Ads 0.82 · Partners 0.80 · Social Ads 0.74.</div></li>
+        <li><span class="method-num">3</span><div><b>Attribution is last-touch style.</b><br>A deal is credited to one channel. Assisted influence is not modelled.</div></li>
+        <li><span class="method-num">4</span><div><b>Organic cost is modelled.</b><br>It stands for content and tooling cost, not media spend.</div></li>
+        <li><span class="method-num">5</span><div><b>Elasticity is 0.85 in the simulator.</b><br>That single exponent is what makes returns diminish as spend grows.</div></li>
+        <li><span class="method-num">6</span><div><b>Six months is a small sample.</b><br>Rates carry Wilson intervals, and the forecast is explicitly not budget-grade.</div></li>
+      </ul>
+      <p class="method-note"><b>Change an assumption, change the answer.</b> The Unit Economics sliders exist for exactly this — stress-test margin and retention before trusting any ranking.</p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel"><h2>How to Read Each Page</h2>
+      <p class="psub">What each page is for — and the decision it should drive.</p>
+      <ul class="method-list">
+        <li><span class="method-num">1</span><div><b>Overview</b> — budget follows qualified pipeline and unit economics, not raw lead volume.</div></li>
+        <li><span class="method-num">2</span><div><b>Funnel</b> — find where volume leaks: leads → qualified → deals, per channel.</div></li>
+        <li><span class="method-num">3</span><div><b>CAC · LTV · Payback</b> — judge a channel on value over time, not first-month ROAS alone.</div></li>
+        <li><span class="method-num">4</span><div><b>Cohorts</b> — compare the quality of each month, not just its size.</div></li>
+        <li><span class="method-num">5</span><div><b>Forecast</b> — read the R² first. If the trend is weak, do not budget on it.</div></li>
+        <li><span class="method-num">6</span><div><b>Budget Simulator</b> — test a shift before spending it; marginal return decides.</div></li>
+        <li><span class="method-num">7</span><div><b>Anomalies</b> — a flag means “investigate”, not “error”.</div></li>
+        <li><span class="method-num">8</span><div><b>Channel Drilldown</b> — one channel, month by month, before scaling or cutting it.</div></li>
+      </ul>
+    </section>
+
+    <section class="panel"><h2>Caveats &amp; Limits</h2>
+      <p class="psub">What this dashboard does not prove — said plainly.</p>
+      <ul class="method-list">
+        <li><span class="method-num">1</span><div><b>All figures are fictional demonstration data.</b><br>They are not business results from any real company or campaign.</div></li>
+        <li><span class="method-num">2</span><div><b>Retention and margin are assumptions.</b><br>They are stated above, not measured from real customers.</div></li>
+        <li><span class="method-num">3</span><div><b>Last-touch attribution flatters closers.</b><br>Channels that assist early will look weaker than they are.</div></li>
+        <li><span class="method-num">4</span><div><b>The forecast is not budget-grade.</b><br>Six volatile cohorts cannot support a confident prediction.</div></li>
+        <li><span class="method-num">5</span><div><b>An anomaly is a question, not a verdict.</b><br>A spike can be a push that worked — check whether pipeline followed.</div></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="panel"><h2>Reproduce It</h2>
+    <p class="psub">The same numbers, from scratch, in four steps.</p>
+    <ul class="method-list">
+      <li><span class="method-num">1</span><div>Run <code>python3 analysis.py</code> — seed 27 regenerates the identical 30 fictional channel-month rows.</div></li>
+      <li><span class="method-num">2</span><div>The script asserts totals, cohort sums, 12 anomaly flags and the simulator example. Any mismatch fails the run.</div></li>
+      <li><span class="method-num">3</span><div>Open this page — the browser recomputes every metric from the same rows, using the formulas above.</div></li>
+      <li><span class="method-num">4</span><div>Export the channel unit-economics CSV from Overview and check it against the table, line by line.</div></li>
+    </ul>
   </section>
   </div>
   <footer class="footer">Channel Performance Dashboard — a clean-room portfolio project by Surya Kushal Ganti. Fictional demo data only.</footer>

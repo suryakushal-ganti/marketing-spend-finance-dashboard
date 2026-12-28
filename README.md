@@ -1,9 +1,9 @@
-# Marketing Spend / Finance Dashboard
+# Channel Performance Dashboard
 
 Live demo: https://suryakushal-ganti.github.io/marketing-spend-finance-dashboard/
 
 A clean-room portfolio project by **Surya Kushal Ganti** that answers one
-budget question: **which marketing channels produce qualified pipeline for
+budget question: **which channels produce qualified pipeline for
 the money spent — and where should the next rupee go?**
 
 > **All data in this project is fictional.** It is generated deterministically
@@ -22,13 +22,13 @@ the money spent — and where should the next rupee go?**
 - **Proof it works:** one command regenerates the exact same dataset and
   results every time (fixed seed), so anyone can verify the numbers.
 - **Skills shown:** Python, JavaScript, data modelling, funnel metrics,
-  marketing finance (CPQL, ROAS, CAC, LTV, payback), cohort and anomaly
+  channel finance (CPQL, ROAS, CAC, LTV, payback), cohort and anomaly
   analysis, clear reporting for non-technical readers.
 - **Try it in 1 minute:** `python3 analysis.py` — no dependencies.
 
 ## Problem
 
-Marketing teams often report leads and spend separately, so a channel that
+Channel teams often report leads and spend separately, so a channel that
 generates many cheap, unqualified leads looks better than a channel that
 generates fewer, sales-ready ones. Finance then cannot tell which spend
 actually returns revenue. This project joins spend -> leads -> qualified
@@ -71,6 +71,11 @@ not volume.
   `analysis.py` asserts every headline number so drift fails loudly
 
 ## Dashboard
+
+The display name is **Channel Performance Dashboard** (the repository
+slug is unchanged). The interface uses a navy glassmorphism design —
+frosted, translucent panels over soft glows — with darker table backing
+and high-contrast text so dense numbers stay readable.
 
 Open the live demo (link at top) or `index.html` locally: sidebar
 navigation, topbar search / ROAS-band filter, KPI cards, ROAS bars,
@@ -164,7 +169,7 @@ README.md                       This file
 
 ## Skills demonstrated
 
-Python - JavaScript - marketing analytics - funnel metrics (CPQL, ROAS,
+Python - JavaScript - channel analytics - funnel metrics (CPQL, ROAS,
 CAC, LTV, payback) - cohort/anomaly analysis - reproducible analysis -
 business reporting
 

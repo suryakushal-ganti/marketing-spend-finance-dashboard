@@ -15,7 +15,7 @@
   --blur:blur(18px) saturate(112%);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto}
 body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:
   radial-gradient(820px 520px at 88% -8%,rgba(36,110,180,.15),transparent 62%),
   radial-gradient(760px 560px at -12% 34%,rgba(24,62,150,.14),transparent 64%),
@@ -125,6 +125,7 @@ tbody tr:hover{background:rgba(110,165,220,.05)}tbody tr.clickable{cursor:pointe
 .blue{color:#7cc4ee;border-color:rgba(56,189,248,.46);background:rgba(56,189,248,.13)}
 .amber{color:#fde68a;border-color:rgba(251,191,36,.46);background:rgba(251,191,36,.13)}
 .rose{color:#fda4af;border-color:rgba(251,113,133,.46);background:rgba(251,113,133,.13)}
+.page{display:none}.page.active{display:block;animation:pageIn .28s ease}@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .footer{margin-top:28px;text-align:center;color:var(--muted-2);font-size:12.5px}
 .menu{display:none}.menu svg{width:20px;height:20px}
 .funnel{display:flex;flex-direction:column;gap:8px}
@@ -187,13 +188,14 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 <main class="main">
   <header class="topbar">
     <button class="menu" id="menuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
-    <div><h1>Channel Performance Overview</h1><p>Budget follows qualified pipeline and unit economics, not raw lead volume</p></div>
-    <div class="actions">
+    <div><h1 id="pageTitle">Channel Performance Overview</h1><p id="pageSub">Budget follows qualified pipeline and unit economics, not raw lead volume</p></div>
+    <div class="actions" id="topActions">
       <input id="q" type="search" placeholder="Search channel…" aria-label="Search channel">
       <select id="band" aria-label="Filter by ROAS band"><option value="">All ROAS bands</option><option value="high">High · 5x+</option><option value="mid">Mid · 4.5–5x</option><option value="low">Watch · under 4.5x</option></select>
     </div>
   </header>
 
+  <div class="page active" data-page="overview">
   <section class="kpis" id="overview" aria-label="Key metrics">
     <div class="card" style="--a:#38bdf8"><div class="label">Total Spend</div><div class="value">₹30.19L</div><div class="sub">INR 3,018,940 · fictional</div></div>
     <div class="card" style="--a:#34d399"><div class="label">Revenue</div><div class="value">₹1.74Cr</div><div class="sub">INR 17,388,823 · fictional</div></div>
@@ -211,6 +213,17 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
     </div>
   </section>
 
+  <div class="toolbar" id="table">
+    <span class="chip"><b id="count">5</b> channels shown</span>
+    <span class="chip">143 deals won</span><span class="chip">Qualified rate <b>33.0%</b></span><span class="chip">Close rate <b>23.6%</b></span><button class="btn" id="exportCsv">Download channel CSV</button>
+  </div>
+  <div class="tablewrap"><table aria-label="Channel performance">
+    <thead><tr><th>Channel</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>Cost / Qualified</th><th>ROAS</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+
+  </div>
+  <div class="page" data-page="funnel">
   <section class="panel" id="funnel"><h2>Funnel — Leads → Qualified → Deals</h2>
     <p class="psub">Where volume leaks. Overall: 1,837 leads → 606 qualified (33.0%) → 143 deals (23.6% close rate, 7.8% lead-to-deal). Close-rate 95% Wilson intervals show small channels (Organic: only 18 qualified) are far less certain than they look.</p>
     <div class="funnel" id="funnelStages"></div>
@@ -219,6 +232,8 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
       <tbody id="funnelBody"></tbody></table></div>
   </section>
 
+  </div>
+  <div class="page" data-page="unit">
   <section class="panel" id="unit"><h2>Unit Economics — CAC, LTV, Payback</h2>
     <p class="psub">Assumptions stated openly (fictional): 70% gross margin; annual retention Webinars 86%, Search 82%, Partners 80%, Organic 84%, Social 74%. LTV = avg contract value × margin × (1 + r + r²) over 3 years. Payback = CAC ÷ monthly gross profit per customer.</p>
     <div class="toolbar"><label>Gross margin <input type="range" id="marginSlider" min="40" max="90" step="5" value="70" aria-label="Gross margin percent"> <b id="marginVal">70%</b></label>
@@ -230,6 +245,8 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
       <tbody id="unitBody"></tbody></table></div>
   </section>
 
+  </div>
+  <div class="page" data-page="cohorts">
   <section class="panel" id="cohorts"><h2>Monthly Acquisition Cohorts</h2>
     <p class="psub">Quality of each month's cohort, not just its size. Oct 2026 is the standout cohort (8.99x ROAS, ₹15,594 CAC); Sep 2026 is the weakest (₹28,519 CAC).</p>
     <div class="trend" id="cohortTrend" aria-label="Monthly spend versus revenue"></div>
@@ -239,6 +256,8 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
       <tbody id="cohortBody"></tbody></table></div>
   </section>
 
+  </div>
+  <div class="page" data-page="forecast">
   <section class="panel" id="forecast"><h2>Forecast &amp; Marginal Impact</h2>
     <p class="psub">Linear trend on 6 monthly cohorts, projected one month ahead — shown with its R² so weak trends are not dressed up as certainty. Marginal impact uses the simulator's diminishing-returns curve.</p>
     <div class="mini" id="forecastCards"></div>
@@ -248,6 +267,8 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
     <div id="actionList"></div>
   </section>
 
+  </div>
+  <div class="page" data-page="simulator">
   <section class="panel" id="simulator"><h2>Budget Simulator</h2>
     <p class="psub">Drag a channel's budget change. Output follows diminishing returns — projected qualified / deals / revenue scale by (new ÷ old spend)<sup>0.85</sup>, so doubling spend never doubles results. Base: ₹30.19L spend, 606 qualified, 143 deals, ₹1.74Cr revenue, 5.76x ROAS.</p>
     <div class="toolbar">
@@ -263,6 +284,8 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
       <tbody id="simBody"></tbody></table></div>
   </section>
 
+  </div>
+  <div class="page" data-page="anomalies">
   <section class="grid2">
     <div class="panel" id="anomalies"><h2>Anomaly Detection</h2>
       <p class="psub" id="anomalySub"></p><div id="anomalyList"></div></div>
@@ -274,8 +297,10 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
     </div>
   </section>
 
+  </div>
+  <div class="page" data-page="drilldown">
   <section class="panel" id="drilldown"><h2>Channel Drilldown</h2>
-    <p class="psub">Pick a channel — or click any channel bar / table row above.</p>
+    <p class="psub">Pick a channel — or click any channel bar / table row on Overview.</p>
     <div class="toolbar"><select id="drillSelect" aria-label="Select channel to drill down"></select><span class="chip" id="drillShare"></span></div>
     <div class="mini" id="drillCards"></div>
     <div class="trend" id="drillTrend" aria-label="Selected channel monthly ROAS"></div>
@@ -286,18 +311,12 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
       <tbody id="drillBody"></tbody></table></div>
   </section>
 
-  <div class="toolbar" id="table">
-    <span class="chip"><b id="count">5</b> channels shown</span>
-    <span class="chip">143 deals won</span><span class="chip">Qualified rate <b>33.0%</b></span><span class="chip">Close rate <b>23.6%</b></span><button class="btn" id="exportCsv">Download channel CSV</button>
   </div>
-  <div class="tablewrap"><table aria-label="Channel performance">
-    <thead><tr><th>Channel</th><th>Spend (INR)</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Revenue (INR)</th><th>Cost / Qualified</th><th>ROAS</th></tr></thead>
-    <tbody id="tbody"></tbody>
-  </table></div>
-
+  <div class="page" data-page="method">
   <section class="panel" id="method"><h2>Method &amp; Assumptions</h2>
     <p class="psub" style="margin:0">Every number on this page is computed in the browser from the same 30 fictional channel-month rows that <code>python3 analysis.py</code> generates (seed 27) and verifies with assertions — totals, cohort sums, 12 anomaly flags and the simulator example must match or the script fails. Formulas: cost/qualified = spend ÷ qualified; ROAS = revenue ÷ spend; CAC = spend ÷ deals; LTV (3-yr) = avg contract × 70% margin × (1 + r + r²) with fictional retention r per channel; payback = CAC ÷ (avg contract × 70% ÷ 12) months; simulator scale = (new ÷ old spend)<sup>0.85</sup>; anomaly = ≥75% deviation from the channel's own 6-month median; close-rate intervals are 95% Wilson; forecast is ordinary least squares on 6 cohorts with R² shown, and is explicitly not budget-grade at this sample size. Caveats: last-touch style attribution, Organic cost is modelled as content/tooling, retention and margin are stated assumptions, and all figures are fictional demonstration data — not business results.</p>
   </section>
+  </div>
   <footer class="footer">Channel Performance Dashboard — a clean-room portfolio project by Surya Kushal Ganti. Fictional demo data only.</footer>
 </main></div>
 <script>
@@ -468,7 +487,7 @@ function selectChannel(name,scroll){
   $("drillBody").innerHTML=months.map(r=>
     "<tr><td><b>"+r.month+"</b></td><td>"+fmt(r.spend_inr)+"</td><td>"+r.leads+"</td><td>"+r.qualified_leads+"</td><td>"+r.deals_won+"</td><td>"+fmt(r.revenue_inr)+"</td><td>"+inr(r.cpq)+"</td><td>"+badge(r.roas)+"</td></tr>").join("");
   renderFiltered();
-  if(scroll)$("drilldown").scrollIntoView({behavior:"smooth",block:"start"});
+  if(scroll)showPage("drilldown");
 }
 $("drillSelect").innerHTML=CHANNELS.map(d=>'<option value="'+d.name+'">'+d.name+"</option>").join("");
 $("drillSelect").addEventListener("change",e=>selectChannel(e.target.value,false));
@@ -496,10 +515,36 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")setDrawer(false);
   if(e.key==="["&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)&&window.innerWidth>860)
     setCollapsed(!sidebarEl.classList.contains("collapsed"));});
 window.addEventListener("resize",()=>{if(window.innerWidth>860)setDrawer(false);});
-document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{
-  document.querySelectorAll(".nav a").forEach(x=>x.classList.remove("active"));
-  a.classList.add("active");setDrawer(false);
-  a.scrollIntoView({block:"nearest",behavior:"smooth"});}));
+const PAGES={
+ overview:["Channel Performance Overview","Budget follows qualified pipeline and unit economics, not raw lead volume"],
+ funnel:["Funnel","Where volume leaks — leads to qualified to deals, with confidence intervals"],
+ unit:["Unit Economics — CAC, LTV, Payback","Assumptions stated openly; drag the sliders to stress-test"],
+ cohorts:["Monthly Acquisition Cohorts","Quality of each month's cohort, not just its size"],
+ forecast:["Forecast & Marginal Impact","Trend shown with its R\u00b2 — weak trends are not dressed up as certainty"],
+ simulator:["Budget Simulator","Diminishing returns: doubling spend never doubles results"],
+ anomalies:["Anomaly Detection","A flag means investigate, not error"],
+ drilldown:["Channel Drilldown","One channel, month by month"],
+ method:["Method & Assumptions","Every formula and caveat, stated openly"]};
+function showPage(id,push=true){
+  if(!PAGES[id])id="overview";
+  document.querySelectorAll(".page").forEach(pg=>pg.classList.toggle("active",pg.dataset.page===id));
+  document.querySelectorAll(".nav a").forEach(a=>{
+    const on=a.getAttribute("href")==="#"+id;
+    a.classList.toggle("active",on);
+    if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  $("pageTitle").textContent=PAGES[id][0];
+  $("pageSub").textContent=PAGES[id][1];
+  document.title=PAGES[id][0]+" \u00b7 Channel Performance Dashboard";
+  $("topActions").style.display=id==="overview"?"":"none";
+  setDrawer(false);
+  window.scrollTo({top:0,behavior:"auto"});
+  if(push&&location.hash!=="#"+id)history.pushState(null,"","#"+id);
+}
+document.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();showPage(a.getAttribute("href").slice(1));}));
+window.addEventListener("hashchange",()=>showPage(location.hash.slice(1)||"overview",false));
+window.addEventListener("popstate",()=>showPage(location.hash.slice(1)||"overview",false));
+showPage(location.hash.slice(1)||"overview",false);
 function regress(ys){
   const xs=ys.map((_,i)=>i),mx=xs.reduce((a,b)=>a+b)/xs.length,my=ys.reduce((a,b)=>a+b)/ys.length;
   const slope=xs.reduce((s,x,i)=>s+(x-mx)*(ys[i]-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0);

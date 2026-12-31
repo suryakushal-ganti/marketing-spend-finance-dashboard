@@ -124,7 +124,7 @@ tbody tr:hover{background:rgba(110,165,220,.05)}tbody tr.clickable{cursor:pointe
 .green{color:#6ee7b7;border-color:rgba(52,211,153,.46);background:rgba(52,211,153,.13)}
 .blue{color:#7cc4ee;border-color:rgba(56,189,248,.46);background:rgba(56,189,248,.13)}
 .amber{color:#fde68a;border-color:rgba(251,191,36,.46);background:rgba(251,191,36,.13)}
-.rose{color:#fda4af;border-color:rgba(251,113,133,.46);background:rgba(251,113,133,.13)}
+.rose{color:#f0c297;border-color:rgba(232,164,110,.46);background:rgba(232,164,110,.13)}
 .page{display:none}.page.active{display:block;animation:pageIn .28s ease}@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .footer{margin-top:28px;text-align:center;color:var(--muted-2);font-size:12.5px}
 .menu{display:none}.menu svg{width:20px;height:20px}
@@ -141,8 +141,8 @@ input[type=range]{width:100%;accent-color:#2f7fb8;padding:0;background:transpare
   border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   box-shadow:inset 0 1px 0 rgba(203,225,255,.09),0 8px 18px rgba(1,5,16,.32);transition:.18s}
 .btn:hover{border-color:rgba(110,165,220,.38);background:rgba(36,110,180,.12);color:#fff;transform:translateY(-1px)}
-.delta-up{color:#5eead4;font-weight:700}.delta-down{color:#fda4af;font-weight:700}
-.heat-good{background:rgba(52,211,153,.11)!important}.heat-mid{background:rgba(251,191,36,.10)!important}.heat-bad{background:rgba(251,113,133,.11)!important}
+.delta-up{color:#5eead4;font-weight:700}.delta-down{color:#f0c297;font-weight:700}
+.heat-good{background:rgba(52,211,153,.11)!important}.heat-mid{background:rgba(251,191,36,.10)!important}.heat-bad{background:rgba(232,164,110,.11)!important}
 .anomaly{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--stroke-soft);font-size:13.5px;line-height:1.55;align-items:flex-start;color:#e6eefb}
 .anomaly:last-child{border:none}.anomaly .badge{flex:0 0 auto;margin-top:2px}
 .trend{display:flex;align-items:flex-end;gap:14px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--stroke)}
@@ -194,6 +194,43 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 .topbar p{display:none}
 .topbar input,.topbar select{padding:7px 14px;border-radius:999px}
 @media(max-width:860px){.main{padding-top:0}.topbar{margin:0 -12px 16px;padding:8px 12px;flex-wrap:wrap}.topbar h1{font-size:18px;white-space:normal}}
+
+/* Decision layer: verdict, optimizer, incrementality */
+.verdict{border:1px solid rgba(94,234,212,.28);background:linear-gradient(145deg,rgba(20,110,105,.14),rgba(10,24,52,.40) 55%,rgba(30,90,150,.06))}
+.verdict h2{font-size:19px;line-height:1.45}
+.verdict .money{color:#5eead4;font-weight:800}
+.ranked{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.ranked .insight{border:1px solid var(--stroke-soft);border-radius:14px;padding:11px 13px;background:rgba(4,11,26,.34)}
+@media(max-width:1180px){.ranked{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 26px;margin-bottom:8px}
+@media(max-width:860px){.ctl{grid-template-columns:1fr}}
+.ctl label{font-size:13px;color:var(--muted);display:block;padding:6px 0}
+.ctl label b{color:#fff;float:right;font-variant-numeric:tabular-nums}
+.dualbar{display:grid;grid-template-columns:118px 1fr 150px;gap:12px;align-items:center;padding:6px 0;font-size:13px}
+.dualbar .tracks{display:flex;flex-direction:column;gap:3px}
+.dualbar .track{height:9px}
+.warn{border:1px solid rgba(251,191,36,.34);background:rgba(251,191,36,.07);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#fde68a;margin:12px 0}
+.warn b{color:#fff}
+.small{font-size:12.5px;color:var(--muted);line-height:1.6}
+.sev-Critical{color:#f0c297;border-color:rgba(232,164,110,.55);background:rgba(232,164,110,.16)}
+.sev-High{color:#fde68a;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.14)}
+.sev-Medium{color:#7cc4ee;border-color:rgba(56,189,248,.46);background:rgba(56,189,248,.13)}
+
+/* Narrow-width fix: wide tables scroll inside their wrap (visible scrollbar +
+   right-edge fade shadow), grid/flex children may shrink below table width,
+   and the page itself never scrolls sideways. overflow-x:clip (where
+   supported) keeps the sticky header/sidebar working; hidden is the fallback. */
+html,body{overflow-x:hidden;overflow-x:clip}
+.main,.page,.panel,.card,.grid>*,.grid2>*,.kpis>*,.mini>*,.ranked>*,.ctl>*{min-width:0}
+.tablewrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(124,196,238,.65) rgba(148,184,230,.10);
+  box-shadow:var(--shadow),inset -24px 0 20px -18px rgba(1,5,16,.9)}
+.panel .tablewrap{box-shadow:inset 0 1px 0 rgba(203,225,255,.05),inset -24px 0 20px -18px rgba(1,5,16,.9)}
+.tablewrap::-webkit-scrollbar{height:12px}
+.tablewrap::-webkit-scrollbar-track{background:rgba(148,184,230,.08);border-radius:99px}
+.tablewrap::-webkit-scrollbar-thumb{background:rgba(110,165,220,.55);border:3px solid rgba(3,9,22,.9);border-radius:99px}
+.tablewrap::-webkit-scrollbar-thumb:hover{background:rgba(124,196,238,.8)}
+@media(max-width:1180px){.topbar{flex-wrap:wrap}.topbar h1{white-space:normal}}
 </style></head><body>
 <div class="app">
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -202,7 +239,7 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   <nav class="nav" aria-label="Primary">
     <a class="active" href="#overview" title="Overview" aria-label="Overview"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.5v7M13.5 17h7"/></svg></span><span class="nav-label">Overview</span></a><a href="#funnel" title="Funnel" aria-label="Funnel"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16l-6.2 7.2V19l-3.6 1.8v-8.6L4 5Z"/><path d="M7.5 8.5h9"/></svg></span><span class="nav-label">Funnel</span></a>
     <a href="#unit" title="CAC · LTV · Payback" aria-label="CAC · LTV · Payback"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M4 10h16"/><circle cx="16.6" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="nav-label">CAC · LTV · Payback</span></a><a href="#cohorts" title="Cohorts" aria-label="Cohorts"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8.2" r="3.2"/><path d="M3.8 19.2c.7-2.9 2.7-4.4 5.2-4.4s4.5 1.5 5.2 4.4"/><path d="M15.6 5.4a3.2 3.2 0 0 1 0 5.9M17.4 15c1.6.7 2.6 2.1 3 4.2"/></svg></span><span class="nav-label">Cohorts</span></a>
-    <a href="#forecast" title="Forecast" aria-label="Forecast"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v15.5h16"/><path d="m6.5 15 3.8-3.6 3 2.2 4.4-5"/><path d="M14.6 8.6h3.1v3.1" stroke-dasharray="0.1 3.2"/></svg></span><span class="nav-label">Forecast</span></a><a href="#simulator" title="Budget Simulator" aria-label="Budget Simulator"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="nav-label">Budget Simulator</span></a><a href="#anomalies" title="Anomalies" aria-label="Anomalies"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.2-5.5 3.6 10 2.4-4.5H21"/></svg></span><span class="nav-label">Anomalies</span></a>
+    <a href="#forecast" title="Forecast" aria-label="Forecast"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v15.5h16"/><path d="m6.5 15 3.8-3.6 3 2.2 4.4-5"/><path d="M14.6 8.6h3.1v3.1" stroke-dasharray="0.1 3.2"/></svg></span><span class="nav-label">Forecast</span></a><a href="#simulator" title="Budget Simulator" aria-label="Budget Simulator"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span class="nav-label">Budget Simulator</span></a><a href="#optimizer" title="Budget Optimizer" aria-label="Budget Optimizer"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5 19.5 4"/><path d="M4 19.5c5 0 6.5-1.2 8.2-3.4S15.5 12 19.5 12" opacity=".55"/><circle cx="12.2" cy="15.8" r="1.6"/></svg></span><span class="nav-label">Budget Optimizer</span></a><a href="#incrementality" title="Incrementality" aria-label="Incrementality"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16M6 20h12M12 6.5H6m6 0h6"/><path d="M6 6.5 3.6 12a2.9 2.9 0 0 0 4.8 0L6 6.5ZM18 6.5 15.6 12a2.9 2.9 0 0 0 4.8 0L18 6.5Z"/></svg></span><span class="nav-label">Incrementality</span></a><a href="#anomalies" title="Anomalies" aria-label="Anomalies"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l2.2-5.5 3.6 10 2.4-4.5H21"/></svg></span><span class="nav-label">Anomalies</span></a>
     <a href="#drilldown" title="Channel Drilldown" aria-label="Channel Drilldown"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V10M10 20V5M15 20v-8" opacity=".55"/><circle cx="15.5" cy="14.5" r="4.6"/><path d="m19 18 2.4 2.4"/></svg></span><span class="nav-label">Channel Drilldown</span></a><a href="#method" title="Method" aria-label="Method"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.2C10.2 4.8 7.6 4.3 4.5 4.8v13.4c3.1-.5 5.7 0 7.5 1.4 1.8-1.4 4.4-1.9 7.5-1.4V4.8c-3.1-.5-5.7 0-7.5 1.4Z"/><path d="M12 6.2v13.4"/></svg></span><span class="nav-label">Method</span></a>
   </nav>
   <div class="foot">Demo workspace<br>All data is fictional.<br>Jul–Dec 2026 · 30 channel-months</div>
@@ -218,11 +255,22 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   </header>
 
   <div class="page active" data-page="overview">
+  <section class="panel verdict" aria-label="Decision verdict">
+    <div class="label">Verdict — read this first</div>
+    <h2>Same ₹30.19L, better allocation: <span class="money">+46 qualified leads (+7.6%)</span> at the qualified optimum — but revenue barely moves (+₹0.44L). Optimise for revenue instead and the model says <span class="money">+₹28.11L (+16.2%)</span>, by concentrating on Webinars until caps bind. The objective is the decision.</h2>
+    <p class="psub" style="margin-bottom:0"><b style="color:#fff">Named problem — the Partners marginal trap:</b> Partners takes 26% of spend (₹7.85L) with the weakest fitted elasticity (0.40) and marginal ROAS of 1.85x, versus Webinars 6.78x and Search Ads 5.15x at current spend. Average ROAS (4.66x) hides this; marginal return exposes it. Attribution disagreement (Organic model spread 68%) means none of these ROAS figures is proven incremental — see Incrementality before moving serious money.</p>
+    <div class="ranked">
+      <div class="insight"><div><b>1 · Stage the shift, don't jump to the optimum.</b><br>Move 20% of Social Ads (₹94,655) to Webinars first: modelled +₹2.69L revenue, budget-neutral. Re-measure, then step again.</div></div>
+      <div class="insight"><div><b>2 · Cap Partners at its floor until elasticity improves.</b><br>Optimizer puts Partners at the 50% floor (₹3.92L) under every objective. Fix partner quality or renegotiate before restoring spend.</div></div>
+      <div class="insight"><div><b>3 · Scale Search Ads — the efficient scaler.</b><br>Lowest CAC (₹17,610), best qualification rate (38.9%, 95% CI 34–44%), marginal ROAS 5.15x.</div></div>
+      <div class="insight"><div><b>4 · Prove incrementality before the big move.</b><br>A +10% lift test needs ~640 days at current lead volume — pool channels or accept a larger detectable effect. Do not call an underpowered test “no effect”.</div></div>
+    </div>
+  </section>
   <section class="kpis" id="overview" aria-label="Key metrics">
     <div class="card" style="--a:#38bdf8"><div class="label">Total Spend</div><div class="value">₹30.19L</div><div class="sub">INR 3,018,940 · fictional</div></div>
     <div class="card" style="--a:#34d399"><div class="label">Revenue</div><div class="value">₹1.74Cr</div><div class="sub">INR 17,388,823 · fictional</div></div>
     <div class="card" style="--a:#fbbf24"><div class="label">Blended ROAS</div><div class="value">5.76x</div><div class="sub"><b>Webinars lead at 7.53x</b></div></div>
-    <div class="card" style="--a:#8b5cf6"><div class="label">Blended CAC</div><div class="value">₹21,111</div><div class="sub">143 deals · fastest payback <b>2.3 mo</b> (Webinars)</div></div>
+    <div class="card" style="--a:#8b5cf6"><div class="label">Blended CAC</div><div class="value">₹21,111</div><div class="sub">143 deals · fastest payback <b style="white-space:nowrap">2.3 mo</b> (Webinars)</div></div>
   </section>
 
   <section class="grid" id="channels">
@@ -247,16 +295,16 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   </div>
   <div class="page" data-page="funnel">
   <section class="panel" id="funnel"><h2>Funnel — Leads → Qualified → Deals</h2>
-    <p class="psub">Where volume leaks. Overall: 1,837 leads → 606 qualified (33.0%) → 143 deals (23.6% close rate, 7.8% lead-to-deal). Close-rate 95% Wilson intervals show small channels (Organic: only 18 qualified) are far less certain than they look.</p>
+    <p class="psub">Where volume leaks. Overall: 1,837 leads → 606 qualified (33.0%) → 143 deals (23.6% close rate, 7.8% lead-to-deal). Qualification and close rates carry 95% Wilson intervals — small channels (Organic: 49 leads, 18 qualified) are far less certain than they look, and overlapping intervals mean rankings are not proven. Efficiency index = share of qualified leads ÷ share of spend (above 1.00 punches above its budget).</p>
     <div class="funnel" id="funnelStages"></div>
     <div class="tablewrap" style="margin-top:16px"><table aria-label="Funnel by channel">
-      <thead><tr><th>Channel</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Qual rate</th><th>Close rate</th><th>Close 95% CI</th><th>Lead → Deal</th><th>Cost / Qualified</th></tr></thead>
+      <thead><tr><th>Channel</th><th>Leads</th><th>Qualified</th><th>Deals</th><th>Qual rate</th><th>Qual 95% CI</th><th>Close rate</th><th>Close 95% CI</th><th>Lead → Deal</th><th>Cost / Qualified</th><th>Qualified share ÷ spend share</th></tr></thead>
       <tbody id="funnelBody"></tbody></table></div>
   </section>
 
   </div>
   <div class="page" data-page="unit">
-  <section class="panel" id="unit"><h2>Unit Economics — CAC, LTV, Payback</h2>
+  <section class="panel" id="unit"><h2>CAC, LTV and payback by channel</h2>
     <p class="psub">Assumptions stated openly (fictional): 70% gross margin; annual retention Webinars 86%, Search 82%, Partners 80%, Organic 84%, Social 74%. LTV = avg contract value × margin × (1 + r + r²) over 3 years. Payback = CAC ÷ monthly gross profit per customer.</p>
     <div class="toolbar"><label>Gross margin <input type="range" id="marginSlider" min="40" max="90" step="5" value="70" aria-label="Gross margin percent"> <b id="marginVal">70%</b></label>
 <label>Retention shift <input type="range" id="retSlider" min="-10" max="10" step="2" value="0" aria-label="Retention shift percentage points"> <b id="retVal">0 pp</b></label>
@@ -269,7 +317,7 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 
   </div>
   <div class="page" data-page="cohorts">
-  <section class="panel" id="cohorts"><h2>Monthly Acquisition Cohorts</h2>
+  <section class="panel" id="cohorts"><h2>Cohort quality, month by month</h2>
     <p class="psub">Quality of each month's cohort, not just its size. Oct 2026 is the standout cohort (8.99x ROAS, ₹15,594 CAC); Sep 2026 is the weakest (₹28,519 CAC).</p>
     <div class="trend" id="cohortTrend" aria-label="Monthly spend versus revenue"></div>
     <div class="legend"><span><span class="dot" style="background:#38bdf8"></span>Spend</span><span><span class="dot" style="background:#34d399"></span>Revenue</span><span>Each bar scaled to its own series maximum</span></div>
@@ -280,10 +328,18 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 
   </div>
   <div class="page" data-page="forecast">
-  <section class="panel" id="forecast"><h2>Forecast &amp; Marginal Impact</h2>
+  <section class="panel" id="forecast"><h2>Trend projection and marginal impact</h2>
     <p class="psub">Linear trend on 6 monthly cohorts, projected one month ahead — shown with its R² so weak trends are not dressed up as certainty. Marginal impact uses the simulator's diminishing-returns curve.</p>
     <div class="mini" id="forecastCards"></div>
     <div id="forecastNote"></div>
+    <h2 style="margin-top:18px">Prediction Intervals &amp; Backtest — how wrong has this been?</h2>
+    <p class="psub">95% prediction interval for next month (OLS, t-critical, df=4) and rolling-origin backtest: train on 3+ months, predict Oct–Dec 2026, report MAPE. An interval that includes zero is the model admitting it does not know.</p>
+    <div class="tablewrap"><table aria-label="Forecast intervals and backtest">
+      <thead><tr><th>Series</th><th>Next-month point</th><th>95% prediction interval</th><th>R²</th><th>Backtest MAPE</th><th>Verdict</th></tr></thead>
+      <tbody id="forecastTable"></tbody></table></div>
+    <div class="tablewrap"><table aria-label="Backtest detail">
+      <thead><tr><th>Backtest month</th><th>Qualified actual</th><th>Qualified predicted</th><th>Error</th><th>Revenue actual</th><th>Revenue predicted</th><th>Error</th></tr></thead>
+      <tbody id="backtestBody"></tbody></table></div>
     <h2 style="margin-top:18px">Ranked Next Actions (modelled)</h2>
     <p class="psub">Each action is priced with the same elasticity model as the simulator — compare marginal return, not average ROAS.</p>
     <div id="actionList"></div>
@@ -291,7 +347,7 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 
   </div>
   <div class="page" data-page="simulator">
-  <section class="panel" id="simulator"><h2>Budget Simulator</h2>
+  <section class="panel" id="simulator"><h2>Test a budget shift before spending it</h2>
     <p class="psub">Drag a channel's budget change. Output follows diminishing returns — projected qualified / deals / revenue scale by (new ÷ old spend)<sup>0.85</sup>, so doubling spend never doubles results. Base: ₹30.19L spend, 606 qualified, 143 deals, ₹1.74Cr revenue, 5.76x ROAS.</p>
     <div class="toolbar">
       <button class="btn" id="presetShift">Preset: move 20% of Social → Webinars</button>
@@ -307,9 +363,70 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
   </section>
 
   </div>
+
+  <div class="page" data-page="optimizer">
+  <section class="panel" id="optimizer"><h2>Budget Optimizer — where should the next rupee go?</h2>
+    <p class="psub">Constrained allocation, not a chart. Each channel gets a diminishing-returns response curve <code>output(x) = output₀ × (x ÷ spend₀)<sup>e</sup></code>, where <code>e</code> is the log-log elasticity fit of qualified leads on spend over its 6 months, clamped to [0.35, 0.90] — raw fits above 1 would imply increasing returns forever, so the clamp is shown, not hidden. The allocator starts every channel at its floor, then hands each next ₹1,000 to the highest marginal return per rupee until the budget is spent or caps bind. Drag the sliders — everything recomputes live.</p>
+    <div class="ctl">
+      <label>Objective
+        <select id="optObjective" aria-label="Optimizer objective" style="width:100%;margin-top:6px">
+          <option value="qualified" selected>Maximise qualified pipeline</option>
+          <option value="deals">Maximise deals won</option>
+          <option value="revenue">Maximise revenue</option>
+        </select></label>
+      <label>Total budget (6-month) <b id="optBudgetVal"></b>
+        <input type="range" id="optBudget" min="1500000" max="4500000" step="10000" value="3018940" aria-label="Total budget in rupees"></label>
+      <label>Floor per channel (% of current spend) <b id="optFloorVal"></b>
+        <input type="range" id="optFloor" min="0" max="80" step="5" value="50" aria-label="Floor percent of current spend"></label>
+      <label>Cap per channel (% of current spend; Organic capped at 150% — capacity) <b id="optCapVal"></b>
+        <input type="range" id="optCap" min="100" max="300" step="10" value="200" aria-label="Cap percent of current spend"></label>
+    </div>
+    <div id="optWarn"></div>
+    <div class="mini" id="optCards"></div>
+    <div id="optBars"></div>
+    <div class="legend"><span><span class="dot" style="background:#5b7a9e"></span>Current allocation</span><span><span class="dot" style="background:#34d399"></span>Optimal allocation</span></div>
+    <div class="tablewrap" style="margin-top:14px"><table aria-label="Optimizer allocation by channel">
+      <thead><tr><th>Channel</th><th>Elasticity raw (R²)</th><th>Used</th><th>Current</th><th>Floor – Cap</th><th>Optimal</th><th>Change</th><th>Marginal qualified / ₹10k (now → optimal)</th><th>Marginal ROAS (now → optimal)</th></tr></thead>
+      <tbody id="optBody"></tbody></table></div>
+    <p class="small" id="optNote"></p>
+  </section>
+  </div>
+
+  <div class="page" data-page="incrementality">
+  <section class="panel" id="incrementality"><h2>Incrementality — ROAS is not proof the spend caused the revenue</h2>
+    <p class="psub">Three attribution models, side by side, on the same ₹1.74Cr. <b style="color:#fff">Last-touch</b> is the observed channel revenue. <b style="color:#fff">First-touch proxy</b> redistributes revenue by lead-origin share — a stated assumption, because journey data is not in this dataset. <b style="color:#fff">Linear</b> is the mean of the two. When models disagree by 40–68% (Social Ads, Organic), the honest statement is “attribution uncertainty is larger than the ranking gap” — not “Social is worst, cut it”.</p>
+    <div class="tablewrap"><table aria-label="Attribution models compared">
+      <thead><tr><th>Channel</th><th>Spend</th><th>Last-touch ROAS</th><th>First-touch ROAS</th><th>Linear ROAS</th><th>Model spread</th><th>Rank range</th><th>Read</th></tr></thead>
+      <tbody id="attrBody"></tbody></table></div>
+    <div class="warn"><b>The caveat that matters:</b> every ROAS on this dashboard is attributed, not incremental. People who would have bought anyway still get credited to the last channel they touched. The only way to know what spend <i>causes</i> is a holdout — and the calculator below shows what that proof costs at this volume.</div>
+    <h2 style="margin-top:18px">Incrementality Readout — scale / hold / cut on the next +20%</h2>
+    <p class="psub">A modelled pre/post-style read, <b style="color:#fff">not a run geo holdout</b>: what the next +20% of spend is modelled to add per channel under its fitted elasticity. <b style="color:#fff">Incremental ROAS</b> prices only the extra spend; reported ROAS is the attributed average — the gap between them is diminishing returns plus attribution credit. Band = elasticity ±0.15. Decision rule, stated openly: <b style="color:#fff">Scale</b> only if the pessimistic band end clears 4.03x (70% of blended reported ROAS 5.76x) with attribution spread under 25%; <b style="color:#fff">Cut</b> if even the optimistic end stays under 2.88x (half of blended); otherwise <b style="color:#fff">Hold</b> and buy proof first.</p>
+    <div class="tablewrap"><table aria-label="Incrementality readout by channel">
+      <thead><tr><th>Channel</th><th>Reported ROAS</th><th>Incremental ROAS (band)</th><th>Lift at +20% spend</th><th>Incremental CAC</th><th>Confidence</th><th>Decision</th></tr></thead>
+      <tbody id="readoutBody"></tbody></table></div>
+    <p class="small" id="readoutNote"></p>
+    <h2 style="margin-top:18px">Holdout Test Calculator — power &amp; duration</h2>
+    <p class="psub">Two-proportion sample size (α = 0.05 two-sided). Baseline defaults to the observed 33.0% qualification rate and 10.2 leads/day. A geo/holdout split on qualified rate is only useful if it can finish — check duration before promising an answer.</p>
+    <div class="ctl">
+      <label>Baseline qualification rate <b id="hoBaseVal"></b>
+        <input type="range" id="hoBase" min="10" max="60" step="1" value="33" aria-label="Baseline qualification rate percent"></label>
+      <label>Minimum detectable lift (relative) <b id="hoMdeVal"></b>
+        <input type="range" id="hoMde" min="5" max="40" step="1" value="10" aria-label="Minimum detectable effect percent"></label>
+      <label>Leads per day (both arms) <b id="hoLeadsVal"></b>
+        <input type="range" id="hoLeads" min="5" max="200" step="1" value="10" aria-label="Leads per day"></label>
+      <label>Statistical power
+        <select id="hoPower" aria-label="Statistical power" style="width:100%;margin-top:6px">
+          <option value="0.8" selected>80% power</option><option value="0.9">90% power</option>
+        </select></label>
+    </div>
+    <div class="mini" id="hoCards"></div>
+    <p class="small" id="hoNote"></p>
+  </section>
+  </div>
+
   <div class="page" data-page="anomalies">
   <section class="grid2">
-    <div class="panel" id="anomalies"><h2>Anomaly Detection</h2>
+    <div class="panel" id="anomalies"><h2>Flagged channel-months</h2>
       <p class="psub" id="anomalySub"></p><div id="anomalyList"></div></div>
     <div class="panel"><h2>How to Read Anomalies</h2><p class="psub">A flag means “investigate”, not “error”.</p>
       <div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-9Z"/><path d="M4 10h16"/><circle cx="16.6" cy="14.6" r="1.15" fill="currentColor" stroke="none"/></svg></div><div><b>Spend spike</b> — budget was pushed hard that month; check whether pipeline followed.</div></div>
@@ -321,7 +438,7 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 
   </div>
   <div class="page" data-page="drilldown">
-  <section class="panel" id="drilldown"><h2>Channel Drilldown</h2>
+  <section class="panel" id="drilldown"><h2>Monthly detail for the selected channel</h2>
     <p class="psub">Pick a channel — or click any channel bar / table row on Overview.</p>
     <div class="toolbar"><select id="drillSelect" aria-label="Select channel to drill down"></select><span class="chip" id="drillShare"></span></div>
     <div class="mini" id="drillCards"></div>
@@ -335,7 +452,7 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
 
   </div>
   <div class="page" data-page="method">
-  <section class="panel" id="method"><h2>Method &amp; Assumptions</h2>
+  <section class="panel" id="method"><h2>How every number is built</h2>
     <p class="psub">The rules behind every number — stated openly, in detail, so anyone can reproduce this dashboard or challenge it. Nothing here is hidden inside a chart.</p>
     <div class="mini">
       <div class="card" style="--a:#38bdf8"><div class="label">The data</div><div class="value">30 rows</div><div class="sub">5 channels × 6 months<br>Jul–Dec 2026 · fictional</div></div>
@@ -362,6 +479,16 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
           <tr><td>Close rate</td><td><code>deals ÷ qualified</code></td><td>Shown with a 95% Wilson interval — small samples stay honest.</td></tr>
           <tr><td>Simulator scale</td><td><code>(new spend ÷ old spend)<sup>0.85</sup></code></td><td>Diminishing returns: doubling spend never doubles results.</td></tr>
           <tr><td>Anomaly flag</td><td><code>≥75% from the channel's own 6-month median</code></td><td>Median, not mean — one wild month cannot hide itself.</td></tr>
+          <tr><td>Elasticity fit</td><td><code>log(qualified) ~ log(spend)</code>, 6 months/channel, clamped [0.35, 0.90]</td><td>Raw fit + R² always shown; clamp stops “increasing returns forever”.</td></tr>
+          <tr><td>Optimizer</td><td><code>output(x)=output₀·(x/spend₀)<sup>e</sup></code>; greedy ₹1,000 marginal steps under floor/cap/total</td><td>Water-filling: equalise marginal return where caps allow.</td></tr>
+          <tr><td>Marginal ROAS</td><td><code>e × revenue₀/spend₀ × (x/spend₀)<sup>e−1</sup></code></td><td>Return on the <i>next</i> rupee — the number allocation should follow.</td></tr>
+          <tr><td>Attribution</td><td>last-touch observed · first-touch = revenue × lead-origin share · linear = mean</td><td>Spread across models = attribution uncertainty. None is incremental.</td></tr>
+          <tr><td>Incrementality readout</td><td>modelled +20% step: <code>lift=(1.20)<sup>e</sup>−1</code>; incremental ROAS = Δrevenue ÷ Δspend, band at e±0.15</td><td>Scale if pessimistic band ≥70% of blended ROAS and spread &lt;25%; Cut if optimistic band &lt;50% of blended; else Hold. Modelled read — not a run holdout.</td></tr>
+          <tr><td>Holdout size</td><td>two-proportion n/arm, α=0.05, power 80/90%</td><td>Duration = 2n ÷ leads per day. Underpowered ≠ “no effect”.</td></tr>
+          <tr><td>Wilson interval</td><td>score interval, z=1.96, on qual and close rates</td><td>Honest uncertainty for small samples; overlap = ranking unproven.</td></tr>
+          <tr><td>Prediction interval</td><td>OLS ± t(df=4) × residual SD × √(1+1/n+(x−x̄)²/Sxx)</td><td>Interval, not a point. Including zero = model does not know.</td></tr>
+          <tr><td>Backtest MAPE</td><td>rolling origin: train ≥3 months, predict next (Oct–Dec)</td><td>How wrong this forecast method already was, on held-out months.</td></tr>
+          <tr><td>Anomaly action</td><td>severity by |deviation|; cause checklist + owner + pause/investigate/scale by metric</td><td>Every flag ends in a decision, an owner and a checklist.</td></tr>
           <tr><td>Forecast</td><td><code>ordinary least squares on 6 cohorts</code></td><td>R² is always shown. A weak trend is labelled weak.</td></tr>
         </tbody>
       </table></div>
@@ -375,7 +502,9 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
         <li><span class="method-num">3</span><div><b>Attribution is last-touch style.</b><br>A deal is credited to one channel. Assisted influence is not modelled.</div></li>
         <li><span class="method-num">4</span><div><b>Organic cost is modelled.</b><br>It stands for content and tooling cost, not media spend.</div></li>
         <li><span class="method-num">5</span><div><b>Elasticity is 0.85 in the simulator.</b><br>That single exponent is what makes returns diminish as spend grows.</div></li>
-        <li><span class="method-num">6</span><div><b>Six months is a small sample.</b><br>Rates carry Wilson intervals, and the forecast is explicitly not budget-grade.</div></li>
+        <li><span class="method-num">6</span><div><b>Elasticity is fitted, then clamped.</b><br>Raw log-log fits run 0.40–1.44; values above 0.90 are clamped because six confounded months cannot prove increasing returns. The scenario band re-prices the optimum at elasticity ±0.15.</div></li>
+        <li><span class="method-num">7</span><div><b>First-touch is a proxy.</b><br>Lead-origin share stands in for journey data that this dataset does not contain. It bounds attribution disagreement; it does not measure it exactly.</div></li>
+        <li><span class="method-num">8</span><div><b>Six months is a small sample.</b><br>Rates carry Wilson intervals, and the forecast is explicitly not budget-grade.</div></li>
       </ul>
       <p class="method-note"><b>Change an assumption, change the answer.</b> The Unit Economics sliders exist for exactly this — stress-test margin and retention before trusting any ranking.</p>
     </section>
@@ -392,7 +521,9 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
         <li><span class="method-num">5</span><div><b>Forecast</b> — read the R² first. If the trend is weak, do not budget on it.</div></li>
         <li><span class="method-num">6</span><div><b>Budget Simulator</b> — test a shift before spending it; marginal return decides.</div></li>
         <li><span class="method-num">7</span><div><b>Anomalies</b> — a flag means “investigate”, not “error”.</div></li>
-        <li><span class="method-num">8</span><div><b>Channel Drilldown</b> — one channel, month by month, before scaling or cutting it.</div></li>
+        <li><span class="method-num">8</span><div><b>Budget Optimizer</b> — constrained allocation by marginal return; change the objective and watch the answer change.</div></li>
+        <li><span class="method-num">9</span><div><b>Incrementality</b> — attribution disagreement first, holdout cost second, budget move third.</div></li>
+        <li><span class="method-num">10</span><div><b>Channel Drilldown</b> — one channel, month by month, before scaling or cutting it.</div></li>
       </ul>
     </section>
 
@@ -403,7 +534,9 @@ code{background:rgba(148,184,230,.06);border:1px solid var(--stroke-soft);border
         <li><span class="method-num">2</span><div><b>Retention and margin are assumptions.</b><br>They are stated above, not measured from real customers.</div></li>
         <li><span class="method-num">3</span><div><b>Last-touch attribution flatters closers.</b><br>Channels that assist early will look weaker than they are.</div></li>
         <li><span class="method-num">4</span><div><b>The forecast is not budget-grade.</b><br>Six volatile cohorts cannot support a confident prediction.</div></li>
-        <li><span class="method-num">5</span><div><b>An anomaly is a question, not a verdict.</b><br>A spike can be a push that worked — check whether pipeline followed.</div></li>
+        <li><span class="method-num">5</span><div><b>ROAS is attributed, not incremental.</b><br>No page here proves spend caused revenue. That takes a holdout, sized honestly on the Incrementality page.</div></li>
+        <li><span class="method-num">6</span><div><b>The optimum is a direction, not a jump.</b><br>Caps bind and elasticity is clamped; stage moves (e.g. 20% steps), re-measure, then step again.</div></li>
+        <li><span class="method-num">7</span><div><b>An anomaly is a question, not a verdict.</b><br>A spike can be a push that worked — check whether pipeline followed.</div></li>
       </ul>
     </section>
   </div>
@@ -478,7 +611,7 @@ function renderFunnel(){
     (i?'<div class="conv">'+convs[i-1]+'</div>':"")+
     '<div class="stage"><div>'+s.label+'</div><div class="stagebar" style="width:'+s.width+'%;background:'+s.color+'">'+fmt(s.value)+'</div><div class="val">'+pct(s.value,TOTAL.leads)+' <span>of leads</span></div></div>').join("");
   $("funnelBody").innerHTML=CHANNELS.map(d=>
-    "<tr><td><b>"+d.name+"</b></td><td>"+fmt(d.leads)+"</td><td>"+fmt(d.q)+"</td><td>"+d.deals+"</td><td>"+pct(d.deals,d.q)+"</td><td>"+wilson(d.deals,d.q)+"</td><td>"+pct(d.deals,d.leads)+"</td><td>"+inr(d.cpq)+"</td></tr>").join("");
+    "<tr><td><b>"+d.name+"</b></td><td>"+fmt(d.leads)+"</td><td>"+fmt(d.q)+"</td><td>"+d.deals+"</td><td>"+pct(d.q,d.leads)+"</td><td>"+wilson(d.q,d.leads)+"</td><td>"+pct(d.deals,d.q)+"</td><td>"+wilson(d.deals,d.q)+"</td><td>"+pct(d.deals,d.leads)+"</td><td>"+inr(d.cpq)+"</td><td>"+((d.q/TOTAL.q)/(d.spend/TOTAL.spend)).toFixed(2)+"</td></tr>").join("");
 }
 
 let marginAssump=MARGIN, retentionShift=0;
@@ -556,14 +689,10 @@ function renderAnomalies(){
   }
   flags.sort((a,b)=>Math.abs(b.deviation)-Math.abs(a.deviation));
   $("anomalySub").textContent=flags.length+" flags across 30 channel-months (≥75% from the channel's own median), worst first. Same algorithm and count as analysis.py.";
-  const read=f=>{
-    if(f.metric==="ROAS")return f.deviation>0?"Unusually strong return — verify deal size before scaling.":"Return collapsed versus its own norm — investigate that month.";
-    if(f.metric==="cost/qualified")return "Qualified leads cost far more than usual — quality or auction-price problem.";
-    return "Spend pushed far above its usual month — check whether pipeline followed.";};
   $("anomalyList").innerHTML=flags.map(f=>{
     const fmtVal=v=>f.metric==="ROAS"?v.toFixed(2)+"x":inr(v);
-    const cls=Math.abs(f.deviation)>=1.5?"rose":Math.abs(f.deviation)>=1?"amber":"blue";
-    return '<div class="anomaly"><span class="badge '+cls+'">'+(f.deviation>0?"+":"")+Math.round(f.deviation*100)+'%</span><div><b>'+f.month+" · "+f.channel+" · "+f.metric+"</b><br>"+fmtVal(f.value)+" vs channel median "+fmtVal(f.median)+". "+read(f)+"</div></div>";}).join("");
+    const act=anomalyAction(f);
+    return '<div class="anomaly"><span class="badge sev-'+act.severity+'">'+act.severity+" "+(f.deviation>0?"+":"")+Math.round(f.deviation*100)+'%</span><div><b>'+f.month+" · "+f.channel+" · "+f.metric+"</b> — "+fmtVal(f.value)+" vs channel median "+fmtVal(f.median)+'.<br><b>'+act.action+"</b> · owner: "+act.owner+" — "+act.why+'.<br><span class="sub">Check: '+act.causes.join(" · ")+"</span></div></div>";}).join("");
 }
 
 function selectChannel(name,scroll){
@@ -623,6 +752,8 @@ const PAGES={
  cohorts:["Monthly Acquisition Cohorts","Quality of each month's cohort, not just its size"],
  forecast:["Forecast & Marginal Impact","Trend shown with its R\u00b2 — weak trends are not dressed up as certainty"],
  simulator:["Budget Simulator","Diminishing returns: doubling spend never doubles results"],
+ optimizer:["Budget Optimizer","Constrained allocation by marginal return — objective, floors and caps live"],
+ incrementality:["Incrementality","ROAS is not incremental — attribution disagreement and holdout cost"],
  anomalies:["Anomaly Detection","A flag means investigate, not error"],
  drilldown:["Channel Drilldown","One channel, month by month"],
  method:["Method & Assumptions","Every formula and caveat, stated openly"]};
@@ -677,7 +808,203 @@ function renderForecast(){
      body:"Marginal ROAS "+(impact("Search Ads",0.2).dRev/impact("Search Ads",0.2).dSpend).toFixed(2)+"x, lowest CAC and best qualification rate — the safer scaler if Webinars capacity is capped."},
     {title:"4 · Fix or cut Social Ads before adding budget",
      body:"Weakest LTV:CAC (6.50x), slowest payback (4.2 mo), Nov cost/qualified spiked +92% vs its median. Reallocate first, re-test creative/audience second."}];
+  const fcRows=[["Spend",MONTHS.map(m=>m.spend),v=>inr(v)],["Qualified leads",MONTHS.map(m=>m.q),v=>Math.round(v)+" leads"],
+    ["Deals",MONTHS.map(m=>m.deals),v=>v.toFixed(1)],["Revenue",MONTHS.map(m=>m.rev),v=>inr(v)]];
+  $("forecastTable").innerHTML=fcRows.map(([label,series,format])=>{
+    const f=forecastCalc(series);
+    const verdict=f.mape>0.4?'<span class="badge rose">Do not budget on this</span>':f.mape>0.25?'<span class="badge amber">Weak — range only</span>':'<span class="badge blue">Usable with interval</span>';
+    return "<tr><td><b>"+label+"</b></td><td>"+format(f.point)+"</td><td>"+format(f.lo)+" to "+format(f.hi)+"</td><td>"+f.r2.toFixed(2)+"</td><td>"+Math.round(f.mape*100)+"%</td><td>"+verdict+"</td></tr>";}).join("");
+  const qFc=forecastCalc(MONTHS.map(m=>m.q)), rFc=forecastCalc(MONTHS.map(m=>m.rev));
+  $("backtestBody").innerHTML=qFc.backtest.map((b,i)=>{
+    const r=rFc.backtest[i];
+    return "<tr><td><b>"+b.month+"</b></td><td>"+b.actual+"</td><td>"+Math.round(b.predicted)+"</td><td>"+Math.round(b.ape*100)+"%</td><td>"+inr(r.actual)+"</td><td>"+inr(r.predicted)+"</td><td>"+Math.round(r.ape*100)+"%</td></tr>";}).join("");
   $("actionList").innerHTML=actions.map(a=>'<div class="insight"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="m8.4 12.4 2.5 2.5 4.8-5.4"/></svg></div><div><b>'+a.title+'</b><br>'+a.body+'</div></div>').join("");
 }
-renderFunnel();renderUnit();renderForecast();renderCohorts();renderSimulator();renderAnomalies();selectChannel("Webinars",false);
+
+/* ===== Decision layer — identical formulas to analysis.py ===== */
+function ols(xs,ys){
+  const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;
+  const slope=xs.reduce((t,x,i)=>t+(x-mx)*(ys[i]-my),0)/xs.reduce((t,x)=>t+(x-mx)**2,0);
+  const intercept=my-slope*mx;
+  const ssRes=ys.reduce((t,y,i)=>t+(y-(intercept+slope*xs[i]))**2,0);
+  const ssTot=ys.reduce((t,y)=>t+(y-my)**2,0);
+  return {intercept,slope,r2:ssTot?1-ssRes/ssTot:0,residSd:Math.sqrt(ssRes/Math.max(n-2,1))};}
+const ELAST={};
+for(const d of CHANNELS){
+  const chan=ROWS.filter(r=>r.channel===d.name);
+  const fit=ols(chan.map(r=>Math.log(r.spend_inr)),chan.map(r=>Math.log(Math.max(r.qualified_leads,1))));
+  ELAST[d.name]={raw:fit.slope,r2:fit.r2,used:Math.min(0.90,Math.max(0.35,fit.slope))};}
+function outcomeAt(alloc,shift=0){
+  let q=0,deals=0,rev=0;
+  for(const d of CHANNELS){
+    const e=Math.min(0.95,Math.max(0.20,ELAST[d.name].used+shift));
+    const scale=alloc[d.name]>0?Math.pow(alloc[d.name]/d.spend,e):0;
+    q+=d.q*scale;deals+=d.deals*scale;rev+=d.rev*scale;}
+  return {qualified:q,deals,revenue:rev};}
+function optimizeAlloc(objective,totalBudget,floorFrac,capFrac){
+  const mins={},maxs={},alloc={};
+  for(const d of CHANNELS){
+    mins[d.name]=d.spend*floorFrac;
+    maxs[d.name]=d.spend*(d.name==="Organic"?Math.min(capFrac,1.50):capFrac);
+    alloc[d.name]=mins[d.name];}
+  let remaining=totalBudget-Object.values(mins).reduce((a,b)=>a+b,0);
+  const marginal=(d,x)=>{
+    const base=objective==="qualified"?d.q:objective==="deals"?d.deals:d.rev;
+    const e=ELAST[d.name].used;
+    return base*e/x*Math.pow(x/d.spend,e);};
+  const step=1000;
+  while(remaining>=step){
+    const cand=CHANNELS.filter(d=>alloc[d.name]+step<=maxs[d.name]+1e-9);
+    if(!cand.length)break;
+    const best=cand.reduce((a,d)=>marginal(d,alloc[d.name]+step/2)>marginal(a,alloc[a.name]+step/2)?d:a);
+    alloc[best.name]+=step;remaining-=step;}
+  if(remaining>0){
+    const cand=CHANNELS.filter(d=>alloc[d.name]+remaining<=maxs[d.name]+1e-9);
+    if(cand.length){
+      const best=cand.reduce((a,d)=>marginal(d,alloc[d.name])>marginal(a,alloc[a.name])?d:a);
+      alloc[best.name]+=remaining;remaining=0;}}
+  return {alloc,unallocated:remaining,mins,maxs};}
+function marginalAt(d,x){
+  const e=ELAST[d.name].used;
+  return {qualPer10k:d.q*e/x*Math.pow(x/d.spend,e)*10000,
+          roas:e*d.rev/d.spend*Math.pow(x/d.spend,e-1)};}
+function renderOptimizer(){
+  const objective=$("optObjective").value;
+  const budget=+$("optBudget").value,floorFrac=+$("optFloor").value/100,capFrac=+$("optCap").value/100;
+  $("optBudgetVal").textContent=inr(budget);
+  $("optFloorVal").textContent=$("optFloor").value+"%";
+  $("optCapVal").textContent=$("optCap").value+"%";
+  const floorSum=CHANNELS.reduce((t,d)=>t+d.spend*floorFrac,0);
+  if(floorSum>budget){
+    $("optWarn").innerHTML='<div class="warn"><b>Infeasible constraints:</b> channel floors sum to '+inr(floorSum)+', above the '+inr(budget)+' budget. Lower the floor or raise the budget — the optimizer will not silently break a constraint.</div>';
+    $("optCards").innerHTML="";$("optBars").innerHTML="";$("optBody").innerHTML="";$("optNote").textContent="";return;}
+  const {alloc,unallocated,mins,maxs}=optimizeAlloc(objective,budget,floorFrac,capFrac);
+  const curAlloc=Object.fromEntries(CHANNELS.map(d=>[d.name,d.spend]));
+  const opt=outcomeAt(alloc),cur=outcomeAt(curAlloc);
+  const gains=[-0.15,0,0.15].map(sh=>outcomeAt(alloc,sh).qualified-cur.qualified);
+  const bandLo=Math.min(...gains),bandHi=Math.max(...gains);
+  $("optWarn").innerHTML=unallocated>1?'<div class="warn"><b>'+inr(unallocated)+' cannot be allocated:</b> every channel is at its cap. Raise caps or lower the budget — unspent money is shown, never forced into a channel.</div>':"";
+  const delta=(v,base,format)=>{const diff=v-base,cls=diff>=0?"delta-up":"delta-down";
+    return '<span class="'+cls+'">'+(diff>=0?"+":"−")+format(Math.abs(diff))+"</span> vs current allocation";};
+  $("optCards").innerHTML=
+    '<div class="card" style="--a:#34d399"><div class="label">Expected qualified</div><div class="value">'+Math.round(opt.qualified)+'</div><div class="sub">'+delta(opt.qualified,cur.qualified,v=>Math.round(v))+'<br>elasticity scenario band '+(bandLo>=0?"+":"")+Math.round(bandLo)+" to "+(bandHi>=0?"+":"")+Math.round(bandHi)+"</div></div>"+
+    '<div class="card" style="--a:#38bdf8"><div class="label">Expected deals</div><div class="value">'+opt.deals.toFixed(1)+'</div><div class="sub">'+delta(opt.deals,cur.deals,v=>v.toFixed(1))+"</div></div>"+
+    '<div class="card" style="--a:#fbbf24"><div class="label">Expected revenue</div><div class="value">'+inr(opt.revenue)+'</div><div class="sub">'+delta(opt.revenue,cur.revenue,inr)+"<br>blended ROAS "+(opt.revenue/Math.max(budget-unallocated,1)).toFixed(2)+"x</div></div>";
+  const maxAlloc=Math.max(...CHANNELS.map(d=>Math.max(d.spend,alloc[d.name])));
+  $("optBars").innerHTML=CHANNELS.map(d=>
+    '<div class="dualbar"><div>'+d.name+'</div><div class="tracks">'+
+    '<div class="track"><div class="fill" style="width:'+(d.spend/maxAlloc*100)+'%;background:#5b7a9e"></div></div>'+
+    '<div class="track"><div class="fill" style="width:'+(alloc[d.name]/maxAlloc*100)+'%;background:#34d399"></div></div></div>'+
+    '<div class="val">'+inr(alloc[d.name])+' <span>('+(alloc[d.name]/d.spend-1>=0?"+":"")+Math.round((alloc[d.name]/d.spend-1)*100)+'%)</span></div></div>').join("");
+  $("optBody").innerHTML=CHANNELS.map(d=>{
+    const e=ELAST[d.name],mNow=marginalAt(d,d.spend),mOpt=marginalAt(d,alloc[d.name]);
+    const bound=alloc[d.name]<=mins[d.name]+1?' <span class="badge amber">at floor</span>':alloc[d.name]>=maxs[d.name]-1?' <span class="badge amber">at cap</span>':"";
+    return "<tr><td><b>"+d.name+"</b>"+bound+"</td><td>"+e.raw.toFixed(2)+" ("+e.r2.toFixed(2)+")</td><td>"+e.used.toFixed(2)+"</td><td>"+inr(d.spend)+"</td><td>"+inr(mins[d.name])+" – "+inr(maxs[d.name])+"</td><td><b>"+inr(alloc[d.name])+"</b></td><td>"+(alloc[d.name]/d.spend-1>=0?"+":"")+Math.round((alloc[d.name]/d.spend-1)*100)+"%</td><td>"+mNow.qualPer10k.toFixed(2)+" → "+mOpt.qualPer10k.toFixed(2)+"</td><td>"+mNow.roas.toFixed(2)+"x → "+mOpt.roas.toFixed(2)+"x</td></tr>";}).join("");
+  const objLabel={qualified:"qualified pipeline",deals:"deals",revenue:"revenue"}[objective];
+  $("optNote").innerHTML="Reading this: the allocation maximises expected <b>"+objLabel+"</b> under your constraints. Where marginal returns equalise, the budget is balanced; channels pinned at floor/cap are constraint-bound, not model-chosen. Expected values hold close rate and contract value per channel constant and use clamped elasticity — treat the optimum as a direction and stage moves in ~20% steps, re-measuring after each. Maximising qualified volume barely moves revenue in this data; that tension is the leadership decision, not a modelling error.";
+}
+["optObjective","optBudget","optFloor","optCap"].forEach(id=>$(id).addEventListener("input",renderOptimizer));
+
+function renderAttribution(){
+  const models=CHANNELS.map(d=>{
+    const last=d.rev,first=TOTAL.rev*d.leads/TOTAL.leads,linear=(last+first)/2;
+    return {d,last,first,linear,spread:Math.abs(first-last)/last};});
+  const rankOf=(key,name)=>[...models].sort((a,b)=>b[key]/b.d.spend-a[key]/a.d.spend).findIndex(m=>m.d.name===name)+1;
+  $("attrBody").innerHTML=models.map(m=>{
+    const ranks=[rankOf("last",m.d.name),rankOf("first",m.d.name),rankOf("linear",m.d.name)];
+    const read=m.spread>=0.35?"Ranking is attribution-driven — do not cut or scale on ROAS alone":
+               m.spread>=0.15?"Material disagreement — stage any move and measure":
+               "Models broadly agree — ranking is comparatively robust";
+    const cls=m.spread>=0.35?"rose":m.spread>=0.15?"amber":"green";
+    return "<tr><td><b>"+m.d.name+"</b></td><td>"+inr(m.d.spend)+"</td><td>"+(m.last/m.d.spend).toFixed(2)+"x</td><td>"+(m.first/m.d.spend).toFixed(2)+"x</td><td>"+(m.linear/m.d.spend).toFixed(2)+"x</td><td><span class='badge "+cls+"'>"+Math.round(m.spread*100)+"%</span></td><td>#"+Math.min(...ranks)+"–#"+Math.max(...ranks)+" of 5</td><td style='white-space:normal;min-width:220px'>"+read+"</td></tr>";}).join("");
+}
+function renderReadout(){
+  /* Identical formulas to analysis.py incrementality_readout(). */
+  const step=0.20,blended=TOTAL.rev/TOTAL.spend;
+  const scaleHurdle=0.70*blended,cutHurdle=0.50*blended;
+  const rows=CHANNELS.map(d=>{
+    const e=ELAST[d.name].used,r2=ELAST[d.name].r2;
+    const extra=d.spend*step;
+    const lift=x=>Math.pow(1+step,x)-1;
+    const inc=x=>d.rev*lift(x)/extra;
+    const clamp=x=>Math.min(0.95,Math.max(0.20,x));
+    const bandLo=inc(clamp(e-0.15)),bandHi=inc(clamp(e+0.15));
+    const first=TOTAL.rev*d.leads/TOTAL.leads;
+    const spread=Math.abs(first-d.rev)/d.rev;
+    const decision=(bandLo>=scaleHurdle&&spread<0.25)?"Scale":(bandHi<cutHurdle?"Cut":"Hold");
+    const confidence=spread>=0.50?"Very low — attribution models disagree by "+Math.round(spread*100)+"%; ranking could flip":
+      spread>=0.25?"Low — attribution disagreement ("+Math.round(spread*100)+"%) is larger than the ranking gap":
+      r2<0.35?"Low — weak response fit (R² "+r2.toFixed(2)+"); direction only":
+      (spread<0.10&&r2>=0.70)?"Higher — models agree and the response fit is strong":
+      "Moderate — some model disagreement; stage the move";
+    return {d,e,extra,bandLo,bandHi,spread,decision,confidence,
+      reported:d.rev/d.spend,incremental:inc(e),
+      liftQ:d.q*lift(e),liftDeals:d.deals*lift(e),liftRev:d.rev*lift(e),
+      liftPct:lift(e),incCac:extra/(d.deals*lift(e))};})
+    .sort((a,b)=>b.incremental-a.incremental);
+  const badgeFor=v=>v==="Scale"?'<span class="badge green">Scale</span>':
+    v==="Cut"?'<span class="badge rose">Cut</span>':'<span class="badge amber">Hold</span>';
+  $("readoutBody").innerHTML=rows.map(r=>
+    "<tr><td><b>"+r.d.name+"</b></td><td>"+r.reported.toFixed(2)+"x</td>"+
+    "<td><b>"+r.incremental.toFixed(2)+"x</b> <span class='sub'>("+r.bandLo.toFixed(2)+"–"+r.bandHi.toFixed(2)+"x)</span></td>"+
+    "<td style='white-space:normal;min-width:230px'>+"+Math.round(r.liftQ)+" qualified, +"+r.liftDeals.toFixed(1)+" deals, +"+inr(r.liftRev)+" (+"+(r.liftPct*100).toFixed(1)+"%) on +"+inr(r.extra)+"</td>"+
+    "<td>"+inr(r.incCac)+"</td>"+
+    "<td style='white-space:normal;min-width:220px'>"+r.confidence+"</td>"+
+    "<td>"+badgeFor(r.decision)+"</td></tr>").join("");
+  $("readoutNote").innerHTML="<b style='color:#fff'>Readout verdict:</b> Scale <b style='color:#fff'>Webinars</b> and <b style='color:#fff'>Search Ads</b> in staged ~20% steps, re-measuring after each. Hold <b style='color:#fff'>Social Ads</b> and <b style='color:#fff'>Organic</b> — attribution disagreement (40% / 68%) is too large to scale on ROAS alone; pool a holdout first (sized below). Cut <b style='color:#fff'>Partners</b> toward its 50% optimizer floor — incremental CAC "+inr(rows.find(r=>r.d.name==="Partners").incCac)+" versus blended CAC ₹21,111, and even its optimistic band cannot clear half of blended ROAS. Same direction as the Budget Optimizer, now priced incrementally. This readout does not prove causality — only the holdout below can, and at this lead volume it is underpowered, which is itself the honest answer.";
+}
+function holdoutN(baseline,relativeMde,power){
+  const zA=1.96,zB=power>0.85?1.2816:0.8416;
+  const p1=baseline,p2=baseline*(1+relativeMde),pb=(p1+p2)/2;
+  return Math.pow(zA*Math.sqrt(2*pb*(1-pb))+zB*Math.sqrt(p1*(1-p1)+p2*(1-p2)),2)/Math.pow(p2-p1,2);}
+function renderHoldout(){
+  const base=+$("hoBase").value/100,mde=+$("hoMde").value/100,leadsPerDay=+$("hoLeads").value,power=+$("hoPower").value;
+  $("hoBaseVal").textContent=$("hoBase").value+"%";
+  $("hoMdeVal").textContent="+"+$("hoMde").value+"% relative";
+  $("hoLeadsVal").textContent=leadsPerDay+" / day";
+  const n=holdoutN(base,mde,power),totalLeads=2*n,days=totalLeads/leadsPerDay,weeks=days/7;
+  const verdict=weeks<=8?'<span class="badge green">Feasible</span>':weeks<=16?'<span class="badge amber">Slow — pool or widen MDE</span>':'<span class="badge rose">Underpowered at this volume</span>';
+  $("hoCards").innerHTML=
+    '<div class="card" style="--a:#38bdf8"><div class="label">Leads per arm</div><div class="value">'+fmt(n)+'</div><div class="sub">'+fmt(totalLeads)+" leads total, both arms</div></div>"+
+    '<div class="card" style="--a:#fbbf24"><div class="label">Duration</div><div class="value">'+Math.round(days)+' days</div><div class="sub">'+weeks.toFixed(1)+" weeks at "+leadsPerDay+" leads/day</div></div>"+
+    '<div class="card" style="--a:#34d399"><div class="label">Verdict</div><div class="value" style="font-size:19px;padding-top:6px">'+verdict+'</div><div class="sub">detecting '+(base*100).toFixed(0)+"% → "+(base*(1+mde)*100).toFixed(1)+"% qualification</div></div>";
+  $("hoNote").innerHTML="At the observed volume (1,837 leads in ~180 days ≈ 10.2/day), a +10% relative lift test needs about <b>640 days</b>. Options that keep the proof honest: pool channels into one holdout, accept a larger minimum detectable effect, run a geo split on a bigger base, or use a longer pre/post with seasonality controls and label it weaker evidence. What not to do: run 2 weeks, see “no significant difference”, and call the channel non-incremental — that test could not have detected the effect either way.";
+}
+["hoBase","hoMde","hoLeads","hoPower"].forEach(id=>$(id).addEventListener("input",renderHoldout));
+
+const OWNERS={"Search Ads":"Paid Search Lead","Social Ads":"Paid Social Lead","Webinars":"Webinar Lead","Partners":"Partnerships Lead","Organic":"Content Lead"};
+function anomalyAction(f){
+  const dev=f.deviation;
+  const severity=Math.abs(dev)>=1.50?"Critical":Math.abs(dev)>=1.00?"High":"Medium";
+  let causes,action,why;
+  if(f.metric==="spend"){
+    causes=["budget push / flighting change","auction price spike","tracking or invoice double-count"];
+    action="Investigate";why="confirm pipeline followed the extra spend before repeating it";
+  }else if(f.metric==="cost/qualified"){
+    causes=["targeting / audience drift","creative fatigue","qualification bar or routing changed"];
+    action=(severity==="Critical"||severity==="High")?"Pause":"Investigate";
+    why="qualified leads cost far above the channel norm; fix quality before spending more";
+  }else if(dev>0){
+    causes=["one or two large deals in a small month","deal pulled forward / attribution timing","genuinely better cohort quality"];
+    action="Investigate, then scale";why="verify deal size and repeatability; only then raise budget in steps";
+  }else{
+    causes=["deals slipped to the next month","weak cohort quality","spend continued after demand dropped"];
+    action="Pause";why="return collapsed versus its own norm; stop and diagnose that month";}
+  return {severity,causes,owner:OWNERS[f.channel],action,why};}
+
+function forecastCalc(series){
+  const n=series.length,fit=ols(series.map((_,i)=>i),series);
+  const mx=(n-1)/2,sxx=series.reduce((t,_,x)=>t+(x-mx)**2,0);
+  const point=fit.intercept+fit.slope*n;
+  const half=2.776*fit.residSd*Math.sqrt(1+1/n+Math.pow(n-mx,2)/sxx);
+  const backtest=[];
+  for(let t=3;t<n;t++){
+    const f=ols(series.slice(0,t).map((_,i)=>i),series.slice(0,t));
+    const predicted=f.intercept+f.slope*t;
+    backtest.push({month:MONTHS[t].name,actual:series[t],predicted,
+      ape:series[t]?Math.abs(series[t]-predicted)/series[t]:0});}
+  return {point,lo:Math.max(0,point-half),hi:point+half,r2:fit.r2,
+    mape:backtest.reduce((t,b)=>t+b.ape,0)/backtest.length,backtest};}
+
+renderFunnel();renderUnit();renderForecast();renderCohorts();renderSimulator();renderAnomalies();renderOptimizer();renderAttribution();renderReadout();renderHoldout();selectChannel("Webinars",false);
 </script></body></html>

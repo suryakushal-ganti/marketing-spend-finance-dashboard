@@ -4,6 +4,7 @@
 
 **Live demo:** https://suryakushal-ganti.github.io/marketing-spend-finance-dashboard/
 **Repo:** https://github.com/suryakushal-ganti/marketing-spend-finance-dashboard
+**Portfolio:** https://suryakushal.com
 
 A clean-room portfolio project by **Surya Kushal Ganti**. Not which
 channel performed — **where the next ₹10 lakh should go, what it returns,
